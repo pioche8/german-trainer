@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch Prüfungstrainer A1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: brisk, clear, encouraging the night before a test
+   IDEA a German Karoheft marked by the teacher: blue fountain-pen ink, red correction pen, yellow highlighter
+   PICTURE the progress board: every question is one square of squared paper, inked blue when right, red when wrong; clocks, food drawings and rule diagrams inside the drills
+   COLOUR white paper, Königsblau field and ink, correction red, highlighter yellow
+   TYPE Barlow Semi Condensed (DIN-like signage) + Barlow; Caveat only for the red-pen corrections and the shopping list
+   LAYOUT blue band with title, test clock and figures; board full width beneath; drill card replaces the board; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#151a32,#e8ebf7);--mute:light-dark(#596079,#a6adc6);--blue:light-dark(#1b3fc4,#93abff);--field:light-dark(#1b3fc4,#16235c);--red:light-dark(#c81e2c,#ff7b7b);--hl:light-dark(#ffe45c,#6b5d0c);--line:light-dark(#d6deef,#2b3456);--soft:light-dark(#f2f5fd,#161c32);--card:light-dark(#ffffff,#121729)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin:0 0 8px}
+h3{font-size:23px;margin:26px 0 8px}
+h4{font-size:18px;margin:16px 0 6px}
+a{color:var(--blue)}
+svg{max-width:100%}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.bar a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+nav.bar a:hover{background:var(--soft)}
+nav.bar a[aria-current=page]{background:var(--soft);color:var(--blue)}
+nav.bar .nt{margin-left:auto;font-size:15px;color:var(--mute);white-space:nowrap}
+nav.bar .nt b{color:var(--red)}
+.top{background:var(--field);color:#fff}
+.tophead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center}
+.top h1{font-size:clamp(34px,5vw,52px);margin:0 0 8px}
+.top p{margin:0;max-width:64ch;opacity:.92}
+.tclk{margin:0;text-align:center;width:150px}
+.tclk .clk{width:130px;height:130px;display:block;margin:0 auto 6px}
+.tclk figcaption{font-size:14px;line-height:1.3;opacity:.92}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:4px 0;margin-top:22px;border-top:2px solid rgba(255,255,255,.4)}
+.figs div{padding:12px 16px 0 0}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1.05 "Barlow Semi Condensed",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;opacity:.88}
+.modes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.btn{min-height:46px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:600 17px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.btn.pri:hover{color:var(--bg);filter:brightness(1.08)}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--bg)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:15px;border-width:1px}
+.btn[disabled]{opacity:.45;cursor:default}
+.lnk{background:none;border:0;color:var(--blue);font:600 16px Barlow,sans-serif;cursor:pointer;min-height:44px;padding:0}
+.hint{color:var(--mute);font-size:15px}
+.board{margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,16em) 5.6em minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 8px;color:inherit;font:inherit;cursor:pointer;border-radius:6px}
+.row:hover{background:var(--soft)}
+.rl b{display:block;font:700 20px/1.15 "Barlow Semi Condensed",sans-serif}
+.rl small{display:block;color:var(--mute);font-size:14px;line-height:1.3;margin-top:2px}
+.rs{font:700 24px/1 "Barlow Semi Condensed",sans-serif;text-align:right;white-space:nowrap}
+.rs small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute);margin-top:5px}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cells i{width:13px;height:13px;border:1px solid var(--line);border-radius:2px}
+.cells i.c1{background:var(--blue);border-color:var(--blue)}
+.cells i.c2{background:var(--red);border-color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);border-radius:2px;vertical-align:-1px;margin-right:6px}
+.key i.c1{background:var(--blue);border-color:var(--blue)}
+.key i.c2{background:var(--red);border-color:var(--red)}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;max-width:780px;margin:0 auto}
+.dhead span{font-weight:600}
+.dhead .cnt{margin-left:auto;font:700 20px "Barlow Semi Condensed",sans-serif;white-space:nowrap}
+.prog{max-width:780px;margin:8px auto 18px;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.card{max-width:780px;margin:0 auto;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);background:var(--card)}
+.card.rule{margin-bottom:14px;background:var(--soft);border-color:transparent}
+.card.rule h3{margin-top:0}
+.tag{font-size:14px;color:var(--mute);font-weight:600;margin:0}
+.qv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.qv .clk{width:132px;height:132px}
+.qimg{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 0}
+.qimg .ico{width:78px;height:78px}
+.qimg.big .ico{width:112px;height:112px}
+.qq{font:600 clamp(22px,3vw,27px)/1.45 "Barlow Semi Condensed",sans-serif;margin:6px 0 0}
+.qq.big{font-size:clamp(40px,7vw,60px);line-height:1.1;margin-top:6px}
+.pas{max-width:780px;margin:0 auto 14px;padding:16px 20px;background:var(--soft);border-radius:12px}
+.pas .ph2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.pas h3{margin:0;font-size:20px}
+.pas p{margin:.4em 0}
+.pas table{border-collapse:collapse;font-size:15px;width:100%}
+.pas th,.pas td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.pas td:first-child,.pas th:first-child{white-space:nowrap;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px;margin-top:16px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 18px/1.3 Barlow,sans-serif;text-align:left;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opts.three .opt{text-align:center;font-size:22px;font-weight:700}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 11%,var(--card))}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,var(--card));color:var(--ink)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 11%,var(--card));text-decoration:line-through}
+input.gap,input.line,textarea{font:500 18px/1.4 Barlow,sans-serif;color:var(--ink);background:var(--soft);border:0;border-bottom:2px solid var(--ink);border-radius:6px 6px 0 0;padding:6px 8px}
+input.gap{margin:2px 4px;min-height:42px;text-align:center;max-width:100%}
+input.line{width:100%;min-height:50px;margin-top:16px}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--soft))}
+.kb{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.kb button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 19px Barlow,sans-serif;cursor:pointer}
+.kb button:hover{border-color:var(--blue)}
+.zone{min-height:62px;border-bottom:2px dashed var(--line);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.ph{color:var(--mute);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tile{min-height:44px;padding:6px 14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font:600 18px Barlow,sans-serif;cursor:pointer}
+.tile.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.fb{margin-top:18px;padding:14px 18px;border-radius:10px}
+.fb.ok{background:color-mix(in srgb,var(--blue) 9%,var(--card))}
+.fb.ok>b{color:var(--blue)}
+.fb.no{background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.fb.no>b{color:var(--red)}
+.fb .btn.sm{margin-top:10px}
+.pen{font:700 29px/1.2 Caveat,cursive;color:var(--red);margin-top:4px;overflow-wrap:anywhere}
+.was{font-size:15px;color:var(--mute);margin-top:6px}
+.x{margin:.5em 0 0}
+mark{background:var(--hl);color:var(--ink);padding:1px 5px;border-radius:3px}
+.ic{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.spk{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.draw path{stroke-dasharray:30;stroke-dashoffset:30;animation:dr .35s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.posrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.posrow span{display:flex;flex-direction:column;border:2px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:600}
+.posrow span small{font-size:13px;font-weight:500;color:var(--mute)}
+.posrow .p2{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.posrow .p2 small{color:inherit;opacity:.85}
+.posrow .pe{background:var(--hl);border-color:var(--hl);color:var(--ink)}
+.posrow .pe small{color:var(--ink);opacity:.75}
+.sum .score{font:700 clamp(56px,9vw,84px)/1 "Barlow Semi Condensed",sans-serif;margin:0;color:var(--blue)}
+.sum .score small{font-size:.45em;color:var(--mute)}
+.miss{padding-left:1.3em}
+.miss li{margin:12px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.miss .pen{font-size:25px}
+.miss s{color:var(--mute)}
+.ebar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px max(5vw,16px)}
+.timer{font:700 32px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer.low{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.tab small{color:var(--mute);font-weight:500;margin-left:4px;white-space:nowrap}
+.tab.on{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+.ebar .btn{margin-left:auto}
+.kbar{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px max(5vw,16px)}
+.kbar .kb{margin:0}
+.eqs{max-width:820px;margin:0 auto;padding-left:0;list-style:none;counter-reset:q}
+.eq{counter-increment:q;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
+.eq::before{content:counter(q);font:700 22px "Barlow Semi Condensed",sans-serif;color:var(--mute)}
+.eq .qq{font-size:21px;margin:0}
+.eq .opts{margin-top:10px}
+.eq .opt{min-height:46px;font-size:17px}
+.eq .qv .clk{width:104px;height:104px}
+.eq .qimg .ico{width:60px;height:60px}
+.start{max-width:820px;margin:0 auto}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:10px;margin:18px 0}
+.parts div{border-top:3px solid var(--blue);padding:10px 2px}
+.parts b{display:block;font:700 20px "Barlow Semi Condensed",sans-serif}
+.parts span{font-size:15px;color:var(--mute)}
+.res .big{font:700 clamp(64px,11vw,104px)/1 "Barlow Semi Condensed",sans-serif;color:var(--blue)}
+.bars{margin:16px 0}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:6px 0}
+.br .tr{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}
+.br .tr i{display:block;height:100%;background:var(--blue)}
+.br .tr i.lo{background:var(--red)}
+.br b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;padding-bottom:6px}
+.hist div{display:flex;flex-direction:column;align-items:center;width:70px;flex:none;gap:2px}
+.hv{height:110px;width:30px;background:var(--soft);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.hv i{display:block;width:100%;background:var(--blue)}
+.hist b{font:700 18px "Barlow Semi Condensed",sans-serif}
+.hist small{font-size:13px;color:var(--mute);white-space:nowrap}
+.wtext{white-space:pre-wrap;background:var(--soft);padding:14px 16px;border-radius:10px;overflow-wrap:anywhere}
+.wtabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.task{background:var(--soft);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.task ul{margin:.4em 0 0;padding-left:1.2em}
+textarea{width:100%;min-height:300px;resize:vertical;display:block}
+aside.an{border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:sticky;top:12px}
+.wc{font:700 36px/1 "Barlow Semi Condensed",sans-serif}
+.wc small{font:500 15px Barlow,sans-serif;color:var(--mute)}
+.chk,.traps{list-style:none;padding:0;margin:0}
+.chk li,.traps li{padding:5px 0;font-size:16px}
+.chk li{color:var(--mute)}
+.chk li.y{color:var(--ink)}
+.chk li.y .ic{color:var(--blue)}
+.o{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-radius:50%;vertical-align:-3px;margin:0 2px}
+.traps li{border-bottom:1px solid var(--line)}
+.est{margin:14px 0 0;font-size:16px}
+details.model{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.model p{white-space:pre-wrap;background:var(--soft);padding:14px 16px;border-radius:10px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,31em),1fr));gap:22px 36px}
+.sc{border-top:3px solid var(--blue);padding-top:4px}
+.sc h3{margin-top:10px}
+.sc p,.sc li{font-size:16px}
+.sc ul{padding-left:1.2em;margin:.4em 0}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:15.5px}
+table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font-weight:600;color:var(--mute);font-size:14px}
+table.t td:first-child{font-weight:600}
+table.t.eq4 td:first-child{font-weight:400}
+table.t small{color:var(--mute);font-weight:400}
+td.w{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+td.r{color:var(--blue);font-weight:600}
+td.chg{background:var(--hl);font-weight:700}
+.vcap{font-size:15px;color:var(--mute);margin:10px 0 0}
+.vcap b{color:var(--ink)}
+.stemv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5em),1fr));gap:10px}
+.sv{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.svh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:6px 10px;background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.svh b{font:700 18px "Barlow Semi Condensed",sans-serif}
+.svh span{font-size:13px;color:var(--mute);white-space:nowrap}
+.svr{display:flex;justify-content:space-between;gap:8px;padding:3px 10px;font-size:15px;border-top:1px solid var(--line)}
+.svr span:first-child{color:var(--mute)}
+.svr.hot{background:color-mix(in srgb,var(--hl) 60%,var(--card))}
+.svr em,.nb em,.hlx{font-style:normal;color:var(--red);font-weight:700}
+.dusie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ds h4{margin:0;font-size:26px}
+.ds .who{font-size:14px;color:var(--mute);margin:0 0 6px}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:6px 12px;margin:6px 0;font-size:16px;width:fit-content;max-width:100%}
+.ds.f .bub{border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--blue) 12%,var(--card));border-color:transparent}
+.pmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pm{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:15px}
+.pm .ico{width:52px;height:52px}
+.pm b{font-size:16px}
+.pm i{font-style:normal;font-weight:700;color:var(--blue)}
+.flow{max-width:600px}
+.fq{border:2px solid var(--ink);border-radius:10px;padding:10px 14px;text-align:center;font-weight:600;margin:0 auto;max-width:380px;position:relative;background:var(--card)}
+.fq::after{content:"";position:absolute;left:50%;bottom:-14px;height:12px;border-left:2px solid var(--ink)}
+.fsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px;position:relative}
+.fsplit::before{content:"";position:absolute;top:-14px;left:25%;right:25%;height:14px;border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0}
+.fb2{border-radius:10px;padding:10px 12px;text-align:center}
+.fb2.y{background:color-mix(in srgb,var(--blue) 12%,var(--card))}
+.fb2.n{background:var(--card);border:1px solid var(--line)}
+.fl{font-size:13px;color:var(--mute)}
+.fo{font:700 32px/1.05 "Barlow Semi Condensed",sans-serif}
+.fb2.y .fo{color:var(--blue)}
+.fo small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute);margin-top:2px}
+.fb2 p{margin:6px 0 0;font-size:15px}
+.sent{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.sb{border-radius:10px;padding:8px 14px;display:flex;flex-direction:column}
+.sb b{font:700 22px/1.15 "Barlow Semi Condensed",sans-serif}
+.sb small{font-size:13px;color:var(--mute)}
+.sb.s{border:2px solid var(--ink);background:var(--card)}
+.sb.v{background:var(--blue);color:var(--bg)}
+.sb.v small{color:inherit;opacity:.85}
+.sb.ob{background:var(--hl);color:var(--ink)}
+.sb.ob small{color:var(--ink);opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:15px}
+.chips .same{color:var(--mute)}
+.clkv{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center}
+.clkv .clk{width:190px;height:190px}
+.clkl p{margin:0 0 10px;font-size:15px;line-height:1.4}
+.clkl p span{color:var(--mute)}
+.clkl .big1{font:700 22px/1.2 "Barlow Semi Condensed",sans-serif;margin-top:6px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.sw.a1{background:var(--blue)}
+.sw.a2{background:var(--hl);outline:1px solid var(--line)}
+.sw.a3{background:var(--red)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px;margin-top:12px}
+.nb{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px}
+.nb b{display:block;font:700 30px/1 "Barlow Semi Condensed",sans-serif;color:var(--blue);white-space:nowrap}
+.nb span{font-size:17px;font-weight:600}
+.nb small{display:block;font-size:13px;color:var(--mute)}
+.tl{padding:26px 10px 0;position:relative}
+.tlbar{position:relative;height:28px}
+.tlseg{position:absolute;inset:0;border-radius:7px;overflow:hidden}
+.tlseg i{position:absolute;top:0;bottom:0}
+.tlm{position:absolute;top:-26px;bottom:-4px;border-left:2px solid var(--red)}
+.tlm b{position:absolute;top:0;left:4px;font-size:13px;color:var(--red);white-space:nowrap}
+.tlt{position:relative;height:20px;font-size:13px;color:var(--mute);margin-top:4px}
+.tlt span{position:absolute;transform:translateX(-50%)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.wk div{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 4px;text-align:center;font-size:13px;line-height:1.25}
+.wk b{display:block;font:700 18px "Barlow Semi Condensed",sans-serif}
+.wk .on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.wk small{display:block;color:var(--red);font-weight:600}
+.qw{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}
+.qw div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.qw b{display:block;font:700 21px "Barlow Semi Condensed",sans-serif;color:var(--blue)}
+.qw small{color:var(--mute);font-size:13px}
+.qw span{display:block;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:12px}
+.st{display:flex;flex-direction:column;gap:4px}
+.st i{display:block;background:var(--blue);border-radius:6px 6px 0 0}
+.st b{font:700 20px "Barlow Semi Condensed",sans-serif}
+.st span{font-size:14px;line-height:1.35}
+.brk{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:6px 8px;align-items:stretch}
+.brk .h{font-size:13px;color:var(--mute);font-weight:600}
+.brk .c{border-radius:8px;padding:5px 10px;font-weight:600;font-size:16px}
+.brk .p1{border:2px solid var(--line);background:var(--card)}
+.brk .p2{background:var(--blue);color:var(--bg)}
+.brk .pm2{color:var(--ink)}
+.brk .pe{background:var(--hl);color:var(--ink)}
+.brk .bln{grid-column:2/5;height:9px;margin-top:-6px;border:2px solid var(--blue);border-top:0;border-radius:0 0 8px 8px}
+.brk .sp{grid-column:1/-1;height:4px}
+.shopv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
+.zettel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 12px 12px 0;background-image:linear-gradient(90deg,transparent 40px,color-mix(in srgb,var(--red) 70%,transparent) 40px,color-mix(in srgb,var(--red) 70%,transparent) 42px,transparent 42px)}
+.zettel .zt{margin:0 0 6px 54px;font-weight:700;font-size:15px;color:var(--mute)}
+.zettel p{display:flex;align-items:center;gap:10px;margin:2px 0;padding-left:52px;font:700 25px/1.15 Caveat,cursive;color:var(--blue)}
+.zettel .ico{width:34px;height:34px}
+.dlg{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.dlg li{border-radius:14px;padding:6px 12px;font-size:15.5px;max-width:88%;width:fit-content}
+.dlg li.v{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.dlg li.k{background:color-mix(in srgb,var(--blue) 13%,var(--card));align-self:flex-end;border-bottom-right-radius:4px}
+.dlg li small{display:block;font-size:12.5px;color:var(--mute)}
+.tips{padding-left:1.3em;margin:0}
+.tips li{margin:6px 0}
+.ico{display:inline-block;vertical-align:middle;flex:none}
+table.vt em{font-style:normal;color:var(--blue);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:10px}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tw>b{display:block;font:700 19px/1.2 "Barlow Semi Condensed",sans-serif}
+.tw p{margin:4px 0;font-size:16px}
+.tw small{color:var(--mute);font-size:13px}
+.tw em{font-style:normal;color:var(--blue);font-weight:700}
+.gcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.gc>b{display:block;font:700 28px "Barlow Semi Condensed",sans-serif;color:var(--blue);text-align:center}
+.gc span{display:flex;align-items:center;gap:6px;font-size:15px;padding:2px 0}
+.gc .ico{width:34px;height:34px}
+.af{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.af .ico{width:50px;height:50px}
+.af span{font-size:15px}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:8px}
+.plr{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.plr .ico{width:44px;height:44px}
+.plr b{display:block;font:700 20px "Barlow Semi Condensed",sans-serif;color:var(--blue)}
+.plr span{display:block;font-weight:600;font-size:15.5px}
+.plr small{color:var(--mute);font-size:13px}
+.og{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px}
+.og>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:15px}
+.og .ico{width:48px;height:48px}
+.og small{color:var(--mute);font-size:13px}
+.og.sep>div{align-items:flex-start;text-align:left}
+.og.sep b{font:700 18px "Barlow Semi Condensed",sans-serif}
+.ng{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4em,1fr));gap:6px}
+.ng div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.ng b{display:block;font:700 20px "Barlow Semi Condensed",sans-serif;color:var(--blue)}
+.ng span{font-size:14.5px}
+.ng .tn{background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+.ng em{font-style:normal;color:var(--red);font-weight:700}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:8px}
+.dg div{border-radius:10px;padding:10px 12px;background:var(--ink);color:var(--bg)}
+.dg b{display:block;font:700 36px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.dg span{font-size:15px}
+.cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.4em,1fr));gap:14px 10px}
+.cr figure{margin:0;text-align:center}
+.cr .clk{width:92px;height:92px}
+.cr figcaption{font-size:15px;line-height:1.3;margin-top:4px}
+.cr figcaption b{display:block;font-variant-numeric:tabular-nums}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px}
+.gr div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 0 8px;overflow:hidden}
+.gr i{display:block;height:10px;margin-bottom:6px}
+.gr b{display:block;padding:0 10px;font:700 19px "Barlow Semi Condensed",sans-serif}
+.gr small{display:block;padding:0 10px;color:var(--mute);font-size:13px}
+.mod{margin:0;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:17px;line-height:1.6}
+.mod+.btn{margin-top:10px}
+.fqr{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;padding:4px 0}
+.fqr small{color:var(--mute)}
+.fqr .tr{height:14px;background:var(--soft);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.fqr .tr i{display:block;height:100%;background:var(--blue)}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sched>li>b{font:700 24px/1.1 "Barlow Semi Condensed",sans-serif;color:var(--blue);white-space:nowrap}
+.sched span{display:block;font-weight:600}
+.sched small{display:block;color:var(--mute);font-size:15px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4em,1fr));gap:8px}
+.ft{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 6px;color:var(--ink);font:inherit;text-align:center}
+button.ft{cursor:pointer}
+button.ft:hover{border-color:var(--blue)}
+.ft .ico{width:52px;height:52px}
+.ft b{font-size:15px;font-weight:600}
+.ft small{font-size:13px;color:var(--mute)}
+table.un .ico{width:36px;height:36px}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.letter .lg{font-weight:600;margin:4px 0}
+.letter .lg small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.letter .lb{margin:8px 0;padding:8px 12px;border:2px dashed var(--line);border-radius:8px;color:var(--mute);font-size:15px}
+.tc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:8px}
+.tc div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.tc small{display:block;color:var(--mute);font-size:13px}
+.tc s{display:block;color:var(--red);text-decoration-thickness:1px}
+.tc b{display:block;color:var(--blue)}
+.exs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.exs li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px 6px 6px}
+.exs b{display:block;font-weight:600;font-size:17px}
+.exs small{display:block;color:var(--mute);font-size:14px}
+.exs li.np{padding-left:12px}
+.spb{width:44px;height:44px;flex:none;border:0;border-radius:8px;background:color-mix(in srgb,var(--blue) 11%,var(--card));color:var(--blue);cursor:pointer;display:grid;place-items:center}
+.spb:hover{background:color-mix(in srgb,var(--blue) 20%,var(--card))}
+.lgrid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:30px;align-items:start;max-width:1240px;margin:0 auto}
+.lnav{position:sticky;top:12px}
+.llist{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:3px}
+.lit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:7px 10px;color:var(--ink);font:inherit;cursor:pointer;min-height:50px}
+.lit:hover{background:var(--soft)}
+.lit.on{background:var(--soft);border-color:var(--line)}
+.ln{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 15px "Barlow Semi Condensed",sans-serif;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.lit.on .ln{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.ln .ic{width:16px;height:16px;color:var(--blue)}
+.lit.on .ln .ic{color:var(--bg)}
+.lt{position:relative;flex:1;min-width:0;padding-bottom:7px;background:linear-gradient(var(--line),var(--line)) left bottom/100% 3px no-repeat}
+.lt b{display:block;font-size:16px;line-height:1.2}
+.lt small{color:var(--mute);font-size:13px}
+.lt i{position:absolute;left:0;bottom:0;height:3px;background:var(--blue);border-radius:2px}
+.lmain{min-width:0}
+.dots{display:flex;gap:4px;margin:4px 0 10px}
+.dot{flex:1;height:26px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.dot::before{content:"";position:absolute;left:0;right:0;top:9px;height:8px;border-radius:4px;background:var(--line)}
+.dot.seen::before{background:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.dot.on::before{background:var(--blue)}
+.lcard{max-width:none}
+.lcard h3{font-size:clamp(26px,3.2vw,34px);margin:4px 0 10px}
+.lb2{font-size:17.5px;margin:0 0 6px;max-width:72ch}
+.lvis{margin:16px 0}
+.ltries{display:grid;gap:14px;margin:10px 0 8px}
+.lq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.lq .qq{font-size:21px}
+.lq .qv .clk{width:104px;height:104px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{max-width:80ch;margin:.3em 0}
+[hidden]{display:none!important}
+@media(max-width:900px){.wgrid{grid-template-columns:minmax(0,1fr)}aside.an{position:static}}
+@media(max-width:600px){body{font-size:16px}.tclk{width:96px}.tclk .clk{width:84px;height:84px}.tclk figcaption{font-size:13px}.row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}.cells{grid-column:1/-1}.ebar .btn{margin-left:0}.timer{font-size:26px}.br{grid-template-columns:minmax(0,1fr) 4em}.br .tr{grid-column:1/-1;grid-row:2}nav.bar .nt{margin-left:0;width:100%}table.t{font-size:13px}table.t th,table.t td{padding:5px 4px}.opts.three .opt{font-size:19px}.qv .clk{width:96px;height:96px}.qv{gap:10px}.qimg .ico{width:62px;height:62px}.qimg.big .ico{width:88px;height:88px}.clkv{grid-template-columns:minmax(0,1fr)}.clkv .clk{width:170px;height:170px;margin:0 auto}.shopv{grid-template-columns:minmax(0,1fr)}.pmap{grid-template-columns:minmax(0,1fr)}.pm{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 10px}.wk span{display:none}.dusie{gap:8px}.bub{font-size:15px;padding:5px 10px}.brk .c{font-size:14px;padding:4px 7px}.eq .qv .clk{width:88px;height:88px}}
+@media(max-width:899px){.lgrid{grid-template-columns:minmax(0,1fr);gap:6px}.lnav{position:static}.lnav h2{margin-bottom:0}.llist{flex-direction:row;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.llist li{flex:none;scroll-snap-align:start}.lit{width:auto;max-width:16em}}
+@media(max-width:600px){.gcols{grid-template-columns:minmax(0,1fr)}.gc span{font-size:15px}.fqr{grid-template-columns:7em minmax(0,1fr)}.cr .clk{width:80px;height:80px}.exs b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.draw path{animation:none;stroke-dashoffset:0}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Sections">
+  <a href="#lernen" data-v="lernen">Lernen</a>
+  <a href="#trainer" data-v="trainer">Üben</a>
+  <a href="#pruefung" data-v="pruefung">Probeprüfung</a>
+  <a href="#schreiben" data-v="schreiben">Schreiben</a>
+  <a href="#spickzettel" data-v="spickzettel">Spickzettel</a>
+  <span class="nt" id="navt"></span>
+</nav>
+
+<main>
+<section id="v-trainer" data-view="trainer">
+  <header class="top band" id="topband">
+    <div class="wrap">
+      <div class="tophead">
+        <div>
+          <h1>Prüfungstrainer Deutsch A1</h1>
+          <p>Yannick's final written test: Thursday 3 December, 17:15 (not 19:00), 60 minutes. Grammatik, Wortschatz, Lesen, Schreiben.</p>
+        </div>
+        <figure class="tclk" id="tclk"><figcaption>17:15 · Viertel nach fünf</figcaption></figure>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+  </header>
+  <div class="band" id="boardbox">
+    <div class="wrap">
+      <div class="modes">
+        <a class="btn pri" href="#lernen">Teaching mode · all topics, step by step</a>
+        <button class="btn" data-act="mix">Mixed round · 12 questions</button>
+        <button class="btn" data-act="weak" id="weakbtn">Practise mistakes</button>
+        <a class="btn" href="#pruefung">Mock exam · 60 min</a>
+        <a class="btn" href="#schreiben">Writing lab</a>
+        <a class="btn" href="#spickzettel">Cheat sheet</a>
+      </div>
+      <p class="hint">Or pick a topic below: each one opens with its rule diagram. Every square is one question, blue when you last got it right, red when you didn't.</p>
+      <div class="board" id="board"></div>
+      <div class="key"><span><i></i>not tried yet</span><span><i class="c1"></i>last answer right</span><span><i class="c2"></i>last answer wrong</span></div>
+    </div>
+  </div>
+  <div class="band" id="drillbox" hidden></div>
+</section>
+
+<section id="v-lernen" data-view="lernen" hidden><div class="band" id="lbox"></div></section>
+
+<section id="v-pruefung" data-view="pruefung" hidden></section>
+
+<section id="v-schreiben" data-view="schreiben" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Writing lab</h2>
+    <p class="hint">Write the Schreiben task as you would in the test. The checklist and trap scanner update as you type; your drafts stay in this browser.</p>
+    <div id="wbox"></div>
+  </div></div>
+</section>
+
+<section id="v-spickzettel" data-view="spickzettel" hidden>
+  <div class="band"><div class="wrap">
+    <h2>Spickzettel</h2>
+    <p class="hint">Everything on one page for the last read-through. The exam traps are at the bottom.</p>
+    <div class="sheet">
+      <div class="sc"><h3>Verbs in the present</h3>
+        <div class="scroll"><table class="t"><thead><tr><th></th><th>kaufen</th><th>arbeiten</th><th>sein</th><th>haben</th><th>mögen</th><th>wissen</th><th>möchten</th><th>können</th></tr></thead><tbody>
+        <tr><td>ich</td><td>kaufe</td><td>arbeite</td><td>bin</td><td>habe</td><td>mag</td><td>weiß</td><td>möchte</td><td>kann</td></tr>
+        <tr><td>du</td><td>kaufst</td><td>arbeitest</td><td>bist</td><td>hast</td><td>magst</td><td>weißt</td><td>möchtest</td><td>kannst</td></tr>
+        <tr><td>er/sie/es</td><td>kauft</td><td>arbeitet</td><td>ist</td><td>hat</td><td>mag</td><td>weiß</td><td>möchte</td><td>kann</td></tr>
+        <tr><td>wir</td><td>kaufen</td><td>arbeiten</td><td>sind</td><td>haben</td><td>mögen</td><td>wissen</td><td>möchten</td><td>können</td></tr>
+        <tr><td>ihr</td><td>kauft</td><td>arbeitet</td><td>seid</td><td>habt</td><td>mögt</td><td>wisst</td><td>möchtet</td><td>könnt</td></tr>
+        <tr><td>sie/Sie</td><td>kaufen</td><td>arbeiten</td><td>sind</td><td>haben</td><td>mögen</td><td>wissen</td><td>möchten</td><td>können</td></tr>
+        </tbody></table></div>
+        <p>mag, weiß, möchte, kann: no ending in ich and er/sie/es. Stem in -t/-d adds -e- (du arbeitest, er findet). Stem in -s/-ß/-z: du only adds -t (du heißt, du tanzt).</p>
+      </div>
+      <div class="sc"><h3>Stem change: only du and er/sie/es</h3>
+        <div class="vis" data-vis="stem"></div>
+        <ul>
+          <li>More: schlafen (schläft), laufen (läuft), sprechen (spricht), nehmen (nimmt), treffen (trifft), helfen (hilft), sehen (sieht), anfangen (fängt an)</li>
+          <li>Separable verbs send the prefix to the end: Ich stehe um sieben <b>auf</b>. Modal second, infinitive last: Ich kann gut <b>tanzen</b>.</li>
+        </ul>
+      </div>
+      <div class="sc"><h3>Articles: only the masculine changes</h3>
+        <div class="vis" data-vis="articles"></div>
+        <ul>
+          <li>No Akkusativ after sein: Das ist <b>ein</b> Apfel. Akkusativ after es gibt: Es gibt <b>einen</b> Supermarkt.</li>
+          <li>No article: jobs and nationalities (Ich bin Student), uncountables (Ich habe Zeit), food in general (Ich trinke Kaffee).</li>
+          <li>Genus clues: der = days, months, periods of the day, most drinks · die = most -e, -ung, -ei, female people · das = -chen, loanwords, verbs as nouns, das Bier, das Wasser.</li>
+        </ul>
+      </div>
+      <div class="sc"><h3>nicht or kein?</h3>
+        <div class="vis" data-vis="nk"></div>
+        <p>Where nicht goes: at the end (Ich arbeite heute nicht), but before an adjective, gern, a place or a separable prefix (Ich kaufe heute nicht ein). Also: nie, nichts, niemand, ohne, kein … mehr, noch nie.</p>
+      </div>
+      <div class="sc"><h3>du or Sie?</h3>
+        <div class="vis" data-vis="duSie"></div>
+        <div class="vis" data-vis="pronMap"></div>
+      </div>
+      <div class="sc"><h3>Akkusativ: wen oder was?</h3>
+        <div class="vis" data-vis="akk"></div>
+      </div>
+      <div class="sc"><h3>Word order: the verb is always second</h3>
+        <div class="vis" data-vis="bracket"></div>
+      </div>
+      <div class="sc"><h3>Question words</h3>
+        <div class="vis" data-vis="qw"></div>
+      </div>
+      <div class="sc"><h3>The everyday clock</h3>
+        <div class="vis" data-vis="clockBig"></div>
+        <ul>
+          <li>Official uses 0–24: 17:15 = siebzehn Uhr fünfzehn. Informal uses 1–12: Viertel nach fünf.</li>
+          <li>Uhr = clock time, Stunde = duration: Ich lerne drei Stunden.</li>
+        </ul>
+      </div>
+      <div class="sc"><h3>Days and times of day</h3>
+        <div class="vis" data-vis="timeline"></div>
+        <div class="vis" data-vis="week"></div>
+        <p>Habits are lowercase: montags, morgens, abends. heute Abend · morgen früh · übermorgen · am Freitagabend.</p>
+      </div>
+      <div class="sc"><h3>Numbers and prices</h3>
+        <div class="vis" data-vis="nums"></div>
+      </div>
+      <div class="sc"><h3>Hobbys</h3>
+        <div class="vis" data-vis="hobby"></div>
+      </div>
+      <div class="sc" style="grid-column:1/-1"><h3>Einkaufen</h3>
+        <div class="vis" data-vis="shop"></div>
+      </div>
+      <div class="sc" style="grid-column:1/-1"><h3>Top exam traps</h3>
+        <div class="scroll"><table class="t"><thead><tr><th>Trap</th><th>Wrong</th><th>Right</th></tr></thead><tbody>
+        <tr><td>halb points to the next hour</td><td class="w">halb drei = 3:30</td><td class="r">halb drei = 2:30</td></tr>
+        <tr><td>Verb second after a time phrase</td><td class="w">Am Montag ich spiele Tennis.</td><td class="r">Am Montag spiele ich Tennis.</td></tr>
+        <tr><td>Only masculine changes in the Akkusativ</td><td class="w">Ich kaufe ein Apfel.</td><td class="r">Ich kaufe einen Apfel.</td></tr>
+        <tr><td>No Akkusativ after sein</td><td class="w">Das ist einen Apfel.</td><td class="r">Das ist ein Apfel.</td></tr>
+        <tr><td>kein for nouns without an article</td><td class="w">Ich habe nicht Zeit.</td><td class="r">Ich habe keine Zeit.</td></tr>
+        <tr><td>du-forms of -s/-ß verbs and essen</td><td class="w">du esst, du heißst, du liesst</td><td class="r">du isst, du heißt, du liest</td></tr>
+        <tr><td>Stem change only in du and er/sie/es</td><td class="w">ich fähre, ich liese</td><td class="r">ich fahre, ich lese</td></tr>
+        <tr><td>mögen, möchten, wissen: no -t</td><td class="w">er magt, er möchtet, er weißt</td><td class="r">er mag, er möchte, er weiß</td></tr>
+        <tr><td>Spelling of 16, 17, 30, 60, 70</td><td class="w">sechszehn, siebenzig, dreizig</td><td class="r">sechzehn, siebzig, dreißig</td></tr>
+        <tr><td>Unit before ten from 21 to 99</td><td class="w">zwanzigeins</td><td class="r">einundzwanzig</td></tr>
+        <tr><td>Prepositions of time</td><td class="w">am acht Uhr, am der Nacht</td><td class="r">um acht Uhr, in der Nacht</td></tr>
+        <tr><td>Uhr vs. Stunde</td><td class="w">Ich lerne drei Uhr.</td><td class="r">Ich lerne drei Stunden.</td></tr>
+        <tr><td>Formal Sie: capital S, -en verb</td><td class="w">Woher kommst sie?</td><td class="r">Woher kommen Sie?</td></tr>
+        <tr><td>Nouns always take a capital</td><td class="w">das brot, am montag</td><td class="r">das Brot, am Montag</td></tr>
+        <tr><td>Units after numbers</td><td class="w">zwei Kilos von Äpfeln</td><td class="r">zwei Kilo Äpfel</td></tr>
+        <tr><td>Separable prefix goes to the end</td><td class="w">Ich aufstehe um sieben.</td><td class="r">Ich stehe um sieben auf.</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Built from Yannick's topic list and final checklist (27 Nov), your revision guide, the Notion revision hub (11 topic pages, warm-up quiz, mock test) and the Blackboard handouts: Momente A1, Grammatik aktiv, Einfach gut! A1.1 and Yannick's plural chart. All questions, texts and drawings are made fresh for practice; nothing is copied from the textbooks.</p>
+    <p>Progress is saved in this browser only. <button class="lnk" data-act="reset" id="resetbtn">Reset progress</button></p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const TEST=new Date('2026-12-03T17:15:00+01:00').getTime();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const G=(q,a,x='')=>({k:'gap',q,a:Array.isArray(a)?a:[a],x});
+const M=(q,o,a,x='')=>({k:'mc',q,o,a,x});
+const T=(q,a,x='',cs=0)=>({k:'tr',q,a:Array.isArray(a)?a:[a],x,cs});
+const O=(q,w,a,x='')=>({k:'ord',q,w,a:Array.isArray(a)?a:[a],x});
+const TF=(q,b,x='')=>({k:'mc',q,o:['richtig','falsch'],a:b?0:1,x,ns:1});
+const PR=['um','am','im','in der'];
+const PX=(w,i,x='')=>({k:'mc',q:'___ '+w,o:PR,a:i,x,ns:1});
+const N=(q,a,x='')=>({k:'gen',q,a,x});
+const CL=(h,m,a,x='')=>({k:'gap',q:'Es ist ___.',a:[a],x,clk:[h,m],lead:'Wie spät ist es? Say it the everyday way.'});
+
+/* ---------- drawings ---------- */
+const SH='<ellipse cx="32" cy="57" rx="19" ry="3.2" fill="#000" opacity=".13"/>';
+const CUP='<ellipse cx="30" cy="54" rx="21" ry="4" fill="#d7dcea"/><path d="M13 27h32v9c0 10-7 15-16 15s-16-5-16-15z" fill="#fff" stroke="#9aa3bd" stroke-width="2"/><path d="M45 31c8 0 8 11 0 11" fill="none" stroke="#9aa3bd" stroke-width="3"/>';
+const ICONS={
+ Apfel:SH+'<path d="M32 19c-6-5-18-4-20 8-2 11 5 26 13 27 3 0 4-2 7-2s4 2 7 2c8-1 15-16 13-27-2-12-14-13-20-8z" fill="#d8343f"/><path d="M46 24c3 8 1 20-7 29 6-2 12-14 11-24-.5-2-2-4-4-5z" fill="#000" opacity=".14"/><path d="M19 27c1-5 4-7 8-8" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M32 20c0-5 1-8 3-10" stroke="#6b4423" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M35 13c4-4 9-4 11-2-2 4-7 5-11 2z" fill="#3c9a4a"/>',
+ Banane:SH+'<path d="M9 21c3 19 18 30 39 28 5-1 7-3 6-6-15 2-28-6-34-23-2-3-10-3-11 1z" fill="#f5c542"/><path d="M11 25c6 15 19 23 38 22" stroke="#d9a21b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14 20c3 10 10 17 20 20" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M9 21l-2-5 5-1z" fill="#6b4423"/><circle cx="54" cy="44" r="1.8" fill="#6b4423"/>',
+ Brot:SH+'<path d="M8 46c0-15 10-25 24-25s24 10 24 25v5H8z" fill="#c98a4b"/><path d="M42 24c9 4 14 12 14 22v5h-8c1-12-2-21-6-27z" fill="#000" opacity=".12"/><path d="M13 40c1-10 9-15 19-15" fill="none" stroke="#e8be86" stroke-width="3" stroke-linecap="round"/><path d="M20 31l5 6M29 28l5 6M38 28l5 6" stroke="#8f5a2b" stroke-width="2.5" stroke-linecap="round"/>',
+ 'Brötchen':SH+'<ellipse cx="32" cy="41" rx="21" ry="14" fill="#d99a55"/><path d="M44 30c6 3 9 7 9 11 0 7-8 12-19 14 10-4 14-15 10-25z" fill="#000" opacity=".12"/><path d="M17 38c8-7 22-7 30 0" stroke="#a86a33" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M19 33c4-4 10-5 14-5" stroke="#f0c48a" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ 'Käse':SH+'<path d="M7 47V31l41-15 9 15v16z" fill="#f2c94c"/><path d="M7 31l41-15 9 15z" fill="#f9de82"/><path d="M48 31h9v16h-9z" fill="#000" opacity=".1"/><circle cx="19" cy="39" r="3" fill="#d9a521"/><circle cx="34" cy="41" r="4" fill="#d9a521"/><circle cx="49" cy="38" r="2.5" fill="#c89416"/><circle cx="28" cy="25" r="2" fill="#e2b33a"/>',
+ Milch:SH+'<path d="M20 23l6-10h12l6 10v31H20z" fill="#fff" stroke="#9fb3d9" stroke-width="2" stroke-linejoin="round"/><path d="M20 23l6-10h12l6 10z" fill="#e8eefb" stroke="#9fb3d9" stroke-width="2" stroke-linejoin="round"/><path d="M38 23h6v31h-6z" fill="#000" opacity=".07"/><rect x="20" y="33" width="24" height="10" fill="#1b3fc4"/><path d="M24 38h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ Ei:SH+'<ellipse cx="32" cy="35" rx="15" ry="19" fill="#f4e6cc"/><path d="M41 21c6 8 5 24-7 31 10-1 14-9 13-18-1-6-3-10-6-13z" fill="#000" opacity=".09"/><path d="M24 25c2-4 5-7 9-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-opacity=".85"/>',
+ Tomate:SH+'<circle cx="32" cy="36" r="18" fill="#e0412f"/><path d="M44 24c6 8 5 21-5 28 9-1 13-9 12-17-1-5-3-9-7-11z" fill="#000" opacity=".13"/><path d="M32 17l3 5 6-2-4 5 5 3h-7l-3 5-3-5h-7l5-3-4-5 6 2z" fill="#3c9a4a"/><path d="M20 33c1-5 4-8 8-9" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ Kaffee:CUP+'<ellipse cx="29" cy="27" rx="16" ry="3.2" fill="#6b4423"/><path d="M23 21c-3-3 3-5 0-10M33 21c-3-3 3-5 0-10" stroke="#9aa3bd" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ Tee:CUP+'<ellipse cx="29" cy="27" rx="16" ry="3.2" fill="#c98a4b"/><path d="M36 27V14" stroke="#9aa3bd" stroke-width="1.5"/><rect x="33" y="8" width="7" height="8" rx="1" fill="#3c9a4a"/>',
+ Wasser:SH+'<path d="M28 9h8v7c5 3 7 7 7 12v24a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3V28c0-5 2-9 7-12z" fill="#bfe1f6" stroke="#5aa6d6" stroke-width="2"/><rect x="27" y="5" width="10" height="5" rx="1" fill="#1b3fc4"/><rect x="21" y="34" width="22" height="10" fill="#fff" opacity=".9"/><path d="M25 39c2-2 4 2 6 0s4 2 6 0" stroke="#5aa6d6" stroke-width="1.6" fill="none"/>',
+ Wein:SH+'<path d="M29 6h6v12c5 3 7 7 7 12v22a3 3 0 0 1-3 3H25a3 3 0 0 1-3-3V30c0-5 2-9 7-12z" fill="#5b1626"/><rect x="22" y="36" width="20" height="11" fill="#f3e7cf"/><path d="M26 30v20" stroke="#fff" stroke-opacity=".3" stroke-width="2.5" stroke-linecap="round"/>',
+ Bier:SH+'<rect x="16" y="22" width="25" height="31" rx="3" fill="#f5b72b"/><path d="M41 28h5a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-5" stroke="#d9a020" stroke-width="4" fill="none"/><path d="M14 24c0-6 6-7 9-4 2-4 9-4 11 0 3-3 9-1 8 4z" fill="#fff" stroke="#e2e2e2"/><path d="M22 30v18M30 30v18" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>',
+ Kuchen:SH+'<path d="M8 47l44-17v21H8z" fill="#f3d59b"/><path d="M8 47l44-17v-6L8 41z" fill="#fff4f6" stroke="#e7b9c2" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 49l44-10" stroke="#d24b5a" stroke-width="2.5"/><path d="M52 30v21h-6V32z" fill="#000" opacity=".08"/><circle cx="44" cy="23" r="4" fill="#d24b5a"/>',
+ Fisch:SH+'<path d="M7 34c8-12 27-14 39-4l10-8v24l-10-8C34 48 15 46 7 34z" fill="#6f9bc4"/><path d="M28 25l6-6 4 8z" fill="#4f7aa3"/><path d="M13 38c8 5 21 6 29 1" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="17" cy="32" r="2.2" fill="#151a32"/>',
+ Wurst:SH+'<path d="M11 29c8 15 33 19 43 3" stroke="#b5523b" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M15 29c8 10 27 14 35 3" stroke="#e08a6d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 27l-3-3M57 30l3-3" stroke="#8a3a29" stroke-width="2" stroke-linecap="round"/>',
+ Gurke:SH+'<g transform="rotate(-14 32 36)"><rect x="7" y="29" width="50" height="14" rx="7" fill="#4f9a3c"/><path d="M12 33h40" stroke="#8cc66d" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 5"/></g>',
+ Kartoffel:SH+'<path d="M11 39c-2-10 8-17 21-17 13 0 22 7 20 16-1 9-12 13-22 13-10 0-18-4-19-12z" fill="#c9a06b"/><path d="M44 26c6 4 9 9 8 13-1 7-9 11-18 12 9-4 13-14 10-25z" fill="#000" opacity=".12"/><circle cx="23" cy="35" r="1.6" fill="#8c6a3c"/><circle cx="37" cy="41" r="1.6" fill="#8c6a3c"/><circle cx="43" cy="31" r="1.3" fill="#8c6a3c"/>',
+ Saft:SH+'<path d="M19 16h26l-3 38H22z" fill="#fff" stroke="#9aa3bd" stroke-width="2" stroke-linejoin="round"/><path d="M20.6 25h22.8l-2.3 28H22.9z" fill="#f59b23"/><path d="M38 7l-5 32" stroke="#c81e2c" stroke-width="2.5" stroke-linecap="round"/>',
+ Butter:SH+'<path d="M9 37l15-9h31l-15 9z" fill="#fbe7a1"/><path d="M9 37h31v13H9z" fill="#f6d46b"/><path d="M40 37l15-9v13l-15 9z" fill="#e3b843"/>',
+ Joghurt:SH+'<path d="M18 21h28l-4 33H22z" fill="#fff" stroke="#9aa3bd" stroke-width="2" stroke-linejoin="round"/><rect x="16" y="16" width="32" height="6" rx="2" fill="#c81e2c"/><circle cx="32" cy="37" r="6" fill="#e8a0a8"/>',
+ Salat:SH+'<circle cx="32" cy="37" r="18" fill="#79b85a"/><path d="M17 35c7-9 23-9 30 0M19 43c7-7 19-7 26 0M23 28c5-4 13-4 18 0" stroke="#3f8a33" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ Fleisch:SH+'<path d="M11 35c0-10 14-17 27-15 13 2 17 12 13 21-5 9-21 11-29 8-8-2-11-7-11-14z" fill="#c0463d"/><path d="M17 37c6-9 21-13 29-7" stroke="#f3d1c9" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ Reis:SH+'<path d="M11 33h42c0 12-9 19-21 19S11 45 11 33z" fill="#1b3fc4"/><path d="M13 33c2-9 36-9 38 0z" fill="#fff" stroke="#d7dcea"/>',
+ Salz:SH+'<path d="M23 24h18l2 30H21z" fill="#fff" stroke="#9aa3bd" stroke-width="2" stroke-linejoin="round"/><path d="M23 24c0-9 18-9 18 0z" fill="#c9d1e6"/><circle cx="29" cy="18" r="1" fill="#596079"/><circle cx="35" cy="18" r="1" fill="#596079"/><circle cx="32" cy="15" r="1" fill="#596079"/>',
+ Zucker:SH+'<path d="M12 40l10-5 10 5-10 5z" fill="#fff" stroke="#c9d1e6"/><path d="M12 40v10l10 5V45zM22 45v10l10-5V40z" fill="#eef1f8" stroke="#c9d1e6"/><path d="M30 30l10-5 10 5-10 5z" fill="#fff" stroke="#c9d1e6"/><path d="M30 30v10l10 5V35zM40 35v10l10-5V30z" fill="#eef1f8" stroke="#c9d1e6"/>',
+ Marmelade:SH+'<rect x="18" y="22" width="28" height="32" rx="4" fill="#c81e2c"/><rect x="16" y="16" width="32" height="8" rx="2" fill="#f2c94c"/><rect x="22" y="32" width="20" height="11" rx="1" fill="#fff"/>',
+ Handy:'<rect x="22" y="7" width="20" height="46" rx="4" fill="var(--ink)"/><rect x="24.5" y="12" width="15" height="34" rx="1.5" fill="#7fa4f0"/><circle cx="32" cy="49.5" r="1.6" fill="var(--bg)"/>',
+ Laptop:'<rect x="14" y="13" width="36" height="25" rx="2" fill="var(--ink)"/><rect x="17" y="16" width="30" height="19" fill="#7fa4f0"/><path d="M7 40h50l-4 7H11z" fill="#9aa3bd"/>',
+ Brille:'<circle cx="20" cy="34" r="9" fill="#cfe3ff" fill-opacity=".5" stroke="var(--ink)" stroke-width="3"/><circle cx="44" cy="34" r="9" fill="#cfe3ff" fill-opacity=".5" stroke="var(--ink)" stroke-width="3"/><path d="M29 33c2-2 4-2 6 0M11 32l-4-5M53 32l4-5" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ Stift:'<path d="M13 51l4-12 28-28 8 8-28 28z" fill="#1b3fc4"/><path d="M13 51l4-12 8 8z" fill="#f3d59b"/><path d="M13 51l2-6 4 4z" fill="var(--ink)"/><path d="M41 15l8 8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>',
+ 'Schlüssel':'<circle cx="18" cy="32" r="9" fill="none" stroke="#d9a521" stroke-width="5"/><path d="M27 32h28M47 32v7M53 32v5" stroke="#d9a521" stroke-width="5" stroke-linecap="round"/>',
+ Kalender:'<rect x="12" y="14" width="40" height="38" rx="4" fill="#fff" stroke="#9aa3bd" stroke-width="2"/><path d="M12 18a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v8H12z" fill="#c81e2c"/><path d="M22 10v8M42 10v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><g fill="#9aa3bd"><rect x="17" y="31" width="6" height="5"/><rect x="29" y="31" width="6" height="5"/><rect x="41" y="31" width="6" height="5"/><rect x="17" y="41" width="6" height="5"/><rect x="29" y="41" width="6" height="5" fill="#1b3fc4"/></g>',
+ Zeitung:'<rect x="10" y="14" width="44" height="36" rx="2" fill="#fff" stroke="#9aa3bd" stroke-width="2"/><rect x="15" y="19" width="34" height="5" fill="#151a32"/><path d="M15 30h16M15 35h16M15 40h16M15 45h16" stroke="#9aa3bd" stroke-width="2"/><rect x="35" y="29" width="14" height="17" fill="#cfd8ee"/>'
+};
+const ALIAS={'Äpfel':'Apfel',Bananen:'Banane',Brote:'Brot',Eier:'Ei',Tomaten:'Tomate','Würste':'Wurst',Kartoffeln:'Kartoffel','Säfte':'Saft',Orangensaft:'Saft',Nusskuchen:'Kuchen',Apfelkuchen:'Kuchen','Käsekuchen':'Kuchen',Zeitungen:'Zeitung',Handys:'Handy',Flasche:'Wasser',Flaschen:'Wasser'};
+const TK=(()=>{let s='';for(let i=0;i<60;i++){const a=i*Math.PI/30,big=i%5===0,r1=big?76:83,r2=89,f=n=>n.toFixed(1);s+=`<line x1="${f(100+r1*Math.sin(a))}" y1="${f(100-r1*Math.cos(a))}" x2="${f(100+r2*Math.sin(a))}" y2="${f(100-r2*Math.cos(a))}" stroke-width="${big?5:1.6}"/>`}return s})();
+const arcP=(r,m0,m1)=>{const p=m=>{const a=m*Math.PI/30;return (100+r*Math.sin(a)).toFixed(1)+' '+(100-r*Math.cos(a)).toFixed(1)};return `M${p(m0)}A${r} ${r} 0 ${m1-m0>30?1:0} 1 ${p(m1)}`};
+function clock(h,m,o={}){const ha=((h%12)+m/60)*30,ma=m*6;
+ const arcs=o.arcs?`<path d="${arcP(64,1,21)}" stroke="var(--blue)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="${arcP(64,24,36)}" stroke="var(--hl)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="${arcP(64,39,59)}" stroke="var(--red)" stroke-width="14" fill="none" stroke-linecap="round"/>`:'';
+ return `<svg class="clk" viewBox="0 0 200 200" role="img" aria-label="Clock showing ${h}:${String(m).padStart(2,'0')}"><circle cx="102" cy="105" r="95" fill="#000" opacity=".12"/><circle cx="100" cy="100" r="95" fill="var(--card)" stroke="var(--ink)" stroke-width="6"/><g stroke="var(--ink)" stroke-linecap="round">${TK}</g>${arcs}<line x1="100" y1="110" x2="100" y2="54" stroke="var(--ink)" stroke-width="9" stroke-linecap="round" transform="rotate(${ha.toFixed(1)} 100 100)"/><line x1="100" y1="114" x2="100" y2="27" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" transform="rotate(${ma} 100 100)"/><circle cx="100" cy="100" r="7" fill="var(--red)"/></svg>`}
+function ico(k){if(k==='Uhr')return clock(10,10).replace('class="clk"','class="ico"');return ICONS[k]?`<svg class="ico" viewBox="0 0 64 64" role="img" aria-label="${esc(k)}">${ICONS[k]}</svg>`:''}
+
+/* ---------- audio ---------- */
+const TTS=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+let deVoice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de([-_]|$)/i.test(x.lang))||null}catch(e){}}
+if(TTS){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+function say(t){if(!TTS||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+const SPK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9c1.4 1.6 1.4 4.4 0 6M19.5 6.5c2.8 3 2.8 8 0 11"/></svg>';
+const sayBtn=(t,l='Hear it')=>TTS&&t?`<button class="btn sm" data-act="say" data-say="${esc(t)}">${SPK} ${l}</button>`:'';
+
+/* ---------- topics and passages ---------- */
+const TOP=[
+ {id:'konj',n:'Konjugation',d:'regular, stem-changing; sein, haben, mögen, wissen, möchten'},
+ {id:'pron',n:'Personalpronomen',d:'du vs. Sie, er/sie/es, ihn'},
+ {id:'art',n:'Artikel & Genus',d:'der/die/das, ein/eine, plurals, no article'},
+ {id:'neg',n:'Negation',d:'nicht vs. kein, doch, nie, nichts'},
+ {id:'akk',n:'Akkusativ',d:'den/einen/keinen, wer/wen/was, es gibt'},
+ {id:'num',n:'Zahlen & Uhrzeit',d:'numbers, prices, clock faces'},
+ {id:'days',n:'Tage & Tageszeiten',d:'um/am/im/in der, montags, abends'},
+ {id:'intro',n:'Sich vorstellen',d:'W-questions, countries, languages'},
+ {id:'hobby',n:'Hobbys',d:'gern/lieber/am liebsten, spielen/machen/gehen'},
+ {id:'week',n:'Mein Tag, meine Woche',d:'verb second, separable verbs'},
+ {id:'shop',n:'Einkaufen',d:'food, quantities, dialogue, prices'},
+ {id:'lesen',n:'Lesen',d:'four texts, richtig/falsch and questions'}
+];
+const P={
+ mia:{t:'Mia stellt sich vor',h:`<p>Hallo! Ich heiße Mia Keller und komme aus Österreich, aus Graz. Jetzt wohne ich in Berlin und studiere Informatik. Ich bin 21 Jahre alt. Mein Tag ist lang: Ich stehe um halb sieben auf und frühstücke um sieben. Von neun bis zwölf habe ich Vorlesungen, mittags esse ich in der Mensa. Dienstags und donnerstags arbeite ich von drei bis sieben in einem Café. In meiner Freizeit spiele ich gern Volleyball und ich lese viel. Ich koche nicht gern, aber am Samstag gehe ich mit Freunden auf den Markt und kaufe Obst, Gemüse und ein Brot. Am Sonntag schlafe ich lange, bis zehn!</p>`},
+ jonas:{t:'Jonas kauft ein',h:`<p>Jonas wohnt in München und studiert Medizin. Am Samstag hat er keine Vorlesungen. Er steht um neun Uhr auf und frühstückt. Dann geht er auf den Markt. Er kauft ein Kilo Äpfel, ein Pfund Tomaten und 200 Gramm Käse. Ein Kilo Äpfel kostet 2,80 Euro, der Käse kostet 3,50 Euro. Erdbeeren gibt es im Dezember leider nicht. In der Bäckerei kauft er vier Brötchen und einen Kuchen für seine Freundin Lea. Lea mag keinen Käse, aber sie isst sehr gern Kuchen. Am Nachmittag kochen Jonas und Lea zusammen. Am Abend sehen sie fern. Jonas bezahlt fast immer mit Karte, aber auf dem Markt bezahlt er bar.</p>`},
+ sophie:{t:'Eine E-Mail von Sophie',h:`<p>Hallo Luca,</p><p>ich heiße Sophie und bin neu im Deutschkurs. Ich komme aus der Schweiz, aus Genf, und wohne seit September in Berlin. Ich bin 22 Jahre alt und studiere Marketing. Ich spreche Französisch, Englisch und ein bisschen Deutsch, wie du!</p><p>Meine Woche ist voll: Montags und mittwochs habe ich von neun bis vier Unterricht. Dienstags arbeite ich am Abend in einem Restaurant. Am Donnerstag haben wir zusammen Deutschkurs, er beginnt um sieben Uhr. Freitags gehe ich schwimmen.</p><p>In meiner Freizeit tanze ich gern und ich gehe oft ins Kino. Ich koche nicht gern, aber ich backe sehr gern Kuchen. Hast du am Samstag Zeit? Wir können zusammen auf den Markt gehen.</p><p>Viele Grüße<br>Sophie</p>`},
+ tom:{t:'Der Wochenplan von Tom',h:`<p>Das ist der Wochenplan von Tom.</p><div class="scroll"><table><thead><tr><th>Zeit</th><th>Montag</th><th>Mittwoch</th><th>Freitag</th><th>Samstag</th></tr></thead><tbody><tr><td>7:15</td><td>aufstehen</td><td>aufstehen</td><td>aufstehen</td><td>–</td></tr><tr><td>8:30–12:00</td><td>Uni</td><td>Uni</td><td>Uni</td><td>–</td></tr><tr><td>13:00</td><td>Mensa</td><td>Mensa</td><td>–</td><td>–</td></tr><tr><td>15:00–18:00</td><td>Bibliothek</td><td>Café (arbeiten)</td><td>Tennis</td><td>11:00 einkaufen</td></tr><tr><td>20:00</td><td>kochen</td><td>Kino mit Lisa</td><td>ausgehen</td><td>Party bei Ben</td></tr></tbody></table></div>`,nos:1}
+};
+
+const GEN=[['Kaffee','der','Most drinks are der.'],['Banane','die','Most nouns in -e are die.'],['Brot','das'],['Wohnung','die','-ung is always die.'],['Brötchen','das','-chen is always das.'],['Abend','der','Periods of the day are der, except die Nacht.'],['Nacht','die','The exception: die Nacht → in der Nacht.'],['Hobby','das','English loanwords are often das.'],['Tomate','die'],['Käse','der'],['Milch','die'],['Wochenende','das'],['Kino','das'],['Montag','der','All days are der.'],['Woche','die'],['Apfel','der','Plural: die Äpfel.'],['Ei','das','Plural: die Eier.'],['Butter','die'],['Saft','der','Plural: die Säfte.'],['Wasser','das','An exception among drinks.'],['Bier','das','An exception among drinks.'],['Tee','der'],['Wurst','die','Plural: die Würste.'],['Zeitung','die','-ung is always die.'],['Handy','das'],['Laptop','der'],['Brille','die'],['Stift','der'],['Kuchen','der'],['Obst','das','No plural.'],['Gemüse','das'],['Supermarkt','der'],['Bäckerei','die','-ei is die.'],['Flasche','die'],['Kilo','das'],['Uhr','die'],['Stunde','die'],['Studentin','die','Female people are die.'],['Student','der','Male people are der.'],['Essen','das','Verbs used as nouns are das.'],['Schlüssel','der'],['Kalender','der'],['Joghurt','der'],['Fleisch','das'],['Zucker','der'],['Salz','das'],['Kartoffel','die'],['Gurke','die'],['Wein','der'],['Juli','der','Months are der.'],['Fisch','der'],['Reis','der'],['Salat','der'],['Marmelade','die'],['Tastatur','die'],['Lehrer','der'],['Schwester','die'],['Bruder','der'],['Sprache','die']];
+
+const RAW={
+konj:[
+ G('Wo ___ du? (wohnen)','wohnst','Regular: du → -st.'),
+ G('Er ___ gern Bücher. (lesen)','liest','lesen: e → ie in du and er/sie/es. The stem ends in -s, so just -t.'),
+ G('Du ___ sehr schnell. (fahren)','fährst','fahren: a → ä in du and er/sie/es.'),
+ G('Ich ___ morgen nach Hamburg. (fahren)','fahre','No stem change with ich: ich fahre, never „ich fähre“.'),
+ G('Ihr ___ gern Fahrrad. (fahren)','fahrt','ihr keeps the normal stem: ihr fahrt.'),
+ G('Sie (she) ___ morgen nach Köln. (fahren)','fährt','er/sie/es fährt.'),
+ G('___ du, wann der Test beginnt? (wissen)','Weißt','wissen: ich weiß, du weißt, er weiß.'),
+ G('Ich ___ nicht, wo der Supermarkt ist. (wissen)','weiß','ich weiß has no ending.'),
+ G('Er ___ es auch nicht. (wissen)','weiß','er weiß, like ich weiß: no -t.'),
+ G('___ ihr, wo Paul wohnt? (wissen)','Wisst','ihr wisst.'),
+ G('Wir ___ die Antwort. (wissen)','wissen'),
+ G('Er ___ keinen Fisch. (mögen)','mag','er mag: no -t.'),
+ G('___ du Jazz? (mögen)','Magst','du magst.'),
+ G('Ihr ___ Pizza, oder? (mögen)','mögt','ihr mögt.'),
+ G('Was ___ du trinken? (möchten)','möchtest','du möchtest.'),
+ G('Sie (she) ___ einen Tee. (möchten)','möchte','er/sie möchte: no -t.'),
+ G('Ihr ___ sehr nett. (sein)','seid','ihr seid.'),
+ G('Du ___ sehr müde. (sein)','bist'),
+ G('Wir ___ aus Frankreich. (kommen)','kommen'),
+ G('___ ihr am Freitag Zeit? (haben)','Habt','ihr habt.'),
+ G('Er ___ einen Bruder. (haben)','hat','er hat.'),
+ G('___ du heute Abend Zeit? (haben)','Hast'),
+ G('Sie (she) ___ heute bis acht. (arbeiten)','arbeitet','Stem ends in -t, so add -e-: sie arbeitet.'),
+ G('Du ___ zu viel. (arbeiten)','arbeitest','Stem ends in -t: du arbeitest.'),
+ G('Wie ___ du? (heißen)','heißt','Stem ends in -ß: du only adds -t.'),
+ G('Was ___ ihr zum Frühstück? (essen)','esst','ihr esst: the stem change is only for du and er/sie/es.'),
+ G('Du ___ zu viel Schokolade. (essen)','isst','essen: e → i, and the stem ends in -s: du isst.'),
+ G('___ du mir bitte das Salz? (geben)','Gibst','geben: e → i: du gibst.'),
+ G('Er ___ Deutsch und Französisch. (sprechen)','spricht','sprechen: e → i: er spricht.'),
+ G('Was ___ du? Kaffee oder Tee? (nehmen)','nimmst','nehmen: du nimmst, er nimmt, with double m.'),
+ G('Er ___ am Samstag seine Freunde. (treffen)','trifft','treffen: e → i: er trifft.'),
+ G('Sie (she) ___ am Sonntag lange. (schlafen)','schläft','schlafen: a → ä.'),
+ G('___ du den Bus dort? (sehen)','Siehst','sehen: e → ie: du siehst.'),
+ G('Er ___ jeden Morgen im Park. (laufen)','läuft','laufen: au → äu.'),
+ G('Du ___ sehr gut. (tanzen)','tanzt','Stem ends in -z: du tanzt.'),
+ G('Das ___ drei Euro. (kosten)','kostet','Stem ends in -t: es kostet.'),
+ G('Wie ___ du den Film? (finden)','findest','Stem ends in -d: du findest.'),
+ G('Ich ___ gut schwimmen. (können)','kann','können: ich kann, er kann.'),
+ G('___ du kochen? (können)','Kannst'),
+ G('Er ___ seiner Mutter. (helfen)','hilft','helfen: e → i.'),
+ G('Was ___ du hier? (tun)','tust','tun: ich tue, du tust, er tut.'),
+ G('Wir ___ heute Abend ___. (fernsehen)',['sehen','fern'],'Separable verb: the prefix goes to the end.'),
+ G('Der Test ___ um 17:15 Uhr ___. (anfangen)',['fängt','an'],'anfangen: a → ä, and the prefix goes to the end.'),
+ M('Which form is wrong?',['du isst','du liest','du heißt','du esst'],3,'essen → du isst.'),
+ M('Er ___ einen Kaffee. (möchten)',['möchtet','möchte','möchtest','möcht'],1,'er möchte has no -t.'),
+ M('Which is correct?',['ich fähre','ich fahre','ich fährst','ich fahrt'],1,'No stem change with ich.'),
+ M('Er ___ nicht, wie sie heißt.',['weißt','wisst','weiß','wissen'],2,'er weiß.')
+],
+pron:[
+ T('Make it formal (Sie): Wie heißt du?','Wie heißen Sie?','Sie takes the -en form and a capital S.',1),
+ T('Make it formal: Woher kommst du?','Woher kommen Sie?','',1),
+ T('Make it formal: Wo wohnst du?','Wo wohnen Sie?','',1),
+ T('Make it formal: Bist du Studentin?','Sind Sie Studentin?','sein: Sie sind.',1),
+ T('Make it formal: Hast du Geschwister?','Haben Sie Geschwister?','',1),
+ T('Make it formal: Sprichst du Englisch?','Sprechen Sie Englisch?','Sie uses the infinitive form, so no stem change.',1),
+ T('Make it formal: Was machst du beruflich?','Was machen Sie beruflich?','',1),
+ T('Make it formal: Wie ist deine Telefonnummer?','Wie ist Ihre Telefonnummer?','dein → Ihr, with a capital I.',1),
+ T('Make it formal: Wie alt bist du?','Wie alt sind Sie?','',1),
+ T('Make it formal: Weißt du, wo die Mensa ist?','Wissen Sie, wo die Mensa ist?','',1),
+ T('Make it informal (du): Woher kommen Sie?','Woher kommst du?','',1),
+ T('Make it informal (du): Haben Sie am Montag Zeit?','Hast du am Montag Zeit?','',1),
+ T('Make it informal (du): Was essen Sie gern?','Was isst du gern?','du isst: the stem change comes back with du.',1),
+ G('Der Käse ist gut. → ___ ist gut.','Er','der Käse → er. Pronouns follow the grammatical gender.'),
+ G('Die Banane ist gelb. → ___ ist gelb.','Sie','die → sie.'),
+ G('Das Brot ist frisch. → ___ ist frisch.','Es','das → es.'),
+ G('Der Drucker ist neu. → ___ ist neu.','Er'),
+ G('Ich kaufe den Käse. → Ich kaufe ___.','ihn','Akkusativ masculine: er → ihn.'),
+ G('Ich sehe das Auto. → Ich sehe ___.','es'),
+ G('Ich brauche die Brille. → Ich brauche ___.','sie','sie stays sie in the Akkusativ.'),
+ G('Kaufst du den Apfel? – Ja, ich kaufe ___.','ihn'),
+ M('„Wie geht es Ihnen?“ – „Gut, danke. Und ___?“',['dir','Ihnen','du','Sie'],1,'Formal: Und Ihnen? Informal: Und dir?'),
+ M('A classmate asks „Wie geht’s?“ You answer: „Gut, danke. Und ___?“',['Ihnen','dich','dir','du'],2),
+ M('Who do you normally say du to?',['the shop assistant','your teacher, Herr Helmke','a classmate','a stranger asking for directions'],2,'du: friends, family, classmates, children. Sie: everyone else.'),
+ M('„sie sind“ (small s) means:',['she is','they are','you are (formal)','we are'],1,'sie ist = she is · sie sind = they are · Sie sind = you are.'),
+ M('„Woher kommen Sie?“ asks:',['where she comes from','where they come from','where you (formal) come from','where we come from'],2,'Capital S + -en verb = formal you.'),
+ M('___ seid sehr nett.',['Wir','Ihr','Sie','Du'],1,'seid goes with ihr.'),
+ M('Formal: „Wie ist ___ Name?“',['dein','Ihr','ihr','Sie'],1,'The formal possessive is Ihr / Ihre, with a capital I.'),
+ M('Wer ist das? – Das ist Herr Braun. ___ ist mein Lehrer.',['Sie','Er','Es','Ihn'],1)
+],
+art:[
+ ...GEN.map(([n,a,x])=>N(n,a,x||'')),
+ G('das Buch → die ___','Bücher','-er plural with umlaut.'),
+ G('der Apfel → die ___','Äpfel','Nouns in -el: no ending, but an umlaut.'),
+ G('die Banane → die ___','Bananen'),
+ G('das Brötchen → die ___','Brötchen','-chen: no ending.'),
+ G('das Handy → die ___','Handys','Nouns ending in -y take -s.'),
+ G('die Lehrerin → die ___','Lehrerinnen','-in → -innen.'),
+ G('das Kind → die ___','Kinder'),
+ G('die Zeitung → die ___','Zeitungen'),
+ G('das Ei → die ___','Eier'),
+ G('die Tomate → die ___','Tomaten'),
+ M('Which noun has no plural?',['der Apfel','das Obst','die Tomate','das Brötchen'],1,'Collective nouns like Obst and Gemüse have no plural.'),
+ M('The plural article is always:',['der','die','das','den'],1),
+ M('Das ist ___ Apfel.',['ein','eine','einen','— (no article)'],0,'After sein: Nominativ, so ein.'),
+ M('Ich habe ___ Zeit.',['eine','ein','— (no article)','einen'],2,'No article with things you can’t count: Zeit, Geld, Hunger.'),
+ M('Sie ist ___ Lehrerin.',['eine','— (no article)','die','ein'],1,'No article with jobs after sein.'),
+ M('Ich bin ___ Student.',['ein','der','— (no article)','einen'],2),
+ M('Ich möchte ___ Tasse Kaffee.',['ein','einen','eine','— (no article)'],2,'die Tasse → eine.'),
+ M('Ich trinke gern ___ Tee. (tea in general)',['einen','den','— (no article)','ein'],2,'Food and drink in general: no article.'),
+ G('Das ist ___ Lampe. ___ Lampe ist schön.',['eine','Die'],'First mention: eine. Then the one we know: die.'),
+ G('___ Bruder heißt Paul. (mein)','Mein','Nominativ masculine: mein.'),
+ G('Wo ist ___ Handy? (dein)','dein'),
+ G('Ich suche ___ Brille. (mein)','meine')
+],
+neg:[
+ M('Ich habe ___ Zeit.',['nicht','kein','keine','keinen'],2,'No article → kein. die Zeit → keine.'),
+ M('Das ist ___ teuer.',['kein','nicht','keine','keinen'],1,'Adjective → nicht.'),
+ M('Wir trinken ___ Kaffee.',['nicht','kein','keine','keinen'],3,'No article → kein; der Kaffee in the Akkusativ → keinen.'),
+ M('Er kommt heute ___.',['nicht','kein','keine','nie'],0,'Verb → nicht at the end.'),
+ M('Ich kaufe den Käse ___.',['kein','keinen','nicht','keine'],2,'Noun with der/den → nicht.'),
+ M('Sie hat ___ Auto.',['nicht','kein','keine','keinen'],1,'ein Auto → kein Auto.'),
+ M('Ich spiele ___ gern Tennis.',['kein','nicht','keine','keinen'],1,'nicht gern.'),
+ M('Ich wohne ___ in Paris.',['nicht','kein','keine','keinen'],0,'Place → nicht.'),
+ M('Das ist ___ Anna.',['keine','nicht','kein','keinen'],1,'Name → nicht.'),
+ M('Hast du Geschwister? – Nein, ich habe ___ Geschwister.',['nicht','kein','keine','keinen'],2,'Plural → keine.'),
+ M('Ich esse ___ Äpfel.',['keinen','nicht','kein','keine'],3,'Plural → keine.'),
+ M('Das ist ___ Apfel, das ist eine Birne.',['nicht','kein','keinen','keine'],1,'After sein: Nominativ → kein.'),
+ M('Ich habe ___ Hunger.',['nicht','kein','keinen','keine'],2,'der Hunger → keinen Hunger.'),
+ M('Es gibt hier ___ Supermarkt.',['kein','keinen','nicht','keine'],1,'es gibt takes the Akkusativ.'),
+ M('Hast du keinen Hunger? – ___, ich habe Hunger!',['Ja','Nein','Doch','Nicht'],2,'Yes to a negative question = doch.'),
+ M('Hast du keine Zeit? – ___, ich habe keine Zeit. (you agree)',['Doch','Nein','Ja','Kein'],1,'Agreeing with a negative question: nein.'),
+ M('Er raucht ___. (never)',['nicht','nie','kein','nichts'],1),
+ M('Ich war ___ in Japan. (never yet)',['noch nie','nicht mehr','kein','nichts'],0),
+ M('Ich trinke Kaffee ___ Milch. (without)',['mit','kein','ohne','nicht'],2),
+ M('Möchtest du noch Pizza? – Nein danke, ich habe ___ Hunger mehr.',['nicht','kein','keinen','keine'],2,'kein … mehr = no more.'),
+ M('Ich esse heute ___. (nothing)',['nichts','nicht','kein','niemand'],0),
+ M('Ich kenne hier ___. (nobody)',['nichts','niemand','kein','nie'],1),
+ T('Make it negative: Ich habe ein Auto.','Ich habe kein Auto.'),
+ T('Make it negative: Ich arbeite heute.','Ich arbeite heute nicht.','nicht at the end.'),
+ T('Make it negative: Das ist billig.','Das ist nicht billig.'),
+ T('Make it negative: Wir haben Zeit.','Wir haben keine Zeit.'),
+ T('Make it negative: Ich trinke Kaffee.','Ich trinke keinen Kaffee.'),
+ T('Make it negative: Ich spiele gern Fußball.','Ich spiele nicht gern Fußball.'),
+ T('Make it negative: Ich habe einen Stift.','Ich habe keinen Stift.'),
+ T('Make it negative: Ich kaufe heute ein.','Ich kaufe heute nicht ein.','With a separable verb, nicht goes before the prefix.'),
+ T('Make it negative: Wir brauchen eine Brille.','Wir brauchen keine Brille.')
+],
+akk:[
+ G('Ich kaufe ___ Apfel. (ein)','einen','Masculine object → einen.'),
+ G('Wir brauchen ___ Milch. (die)','die','Feminine doesn’t change.'),
+ G('Hast du ___ Stift? (ein)','einen'),
+ G('Er nimmt ___ Brötchen. (das)','das','Neuter doesn’t change.'),
+ G('Ich sehe ___ Lehrer. (der)','den'),
+ G('Das ist ___ Kalender. (ein)','ein','No Akkusativ after sein.'),
+ G('Es gibt hier ___ Supermarkt. (ein)','einen','es gibt + Akkusativ.'),
+ G('Ich besuche ___ Bruder. (mein)','meinen','mein works like ein: meinen.'),
+ G('Der Mann trinkt ___ Kaffee. (der)','den'),
+ G('___ Kaffee ist heiß. (der)','Der','The subject stays Nominativ.'),
+ G('Ich möchte ___ Salat. (ein)','einen'),
+ G('Er hat ___ Hund. (ein)','einen'),
+ G('Wir haben ___ Auto. (kein)','kein','Neuter: kein stays kein.'),
+ G('Ich kaufe ___ Joghurt, ___ Milch und ___ Brot. (ein)',['einen','eine','ein'],'der Joghurt → einen, die Milch → eine, das Brot → ein.'),
+ G('Ich habe ___ Laptop, ___ Handy und ___ Brille. (ein)',['einen','ein','eine']),
+ G('Er ist ___ Lehrer. (der)','der','sein → Nominativ.'),
+ G('Ich suche ___ Schlüssel. (der)','den'),
+ G('Wie findest du ___ Film? (der)','den'),
+ G('Wir brauchen ___ Zucker. (kein)','keinen'),
+ G('Es gibt ___ Käse mehr. (kein)','keinen'),
+ M('Which words are the Akkusativ object? „Den Kuchen isst mein Bruder.“',['Den Kuchen','isst','mein Bruder'],0,'den marks the object; mein Bruder is the subject.'),
+ M('„Den Kaffee trinkt der Mann.“ Who drinks?',['the coffee','the man','it is unclear'],1,'The article, not the word order, shows who does what.'),
+ M('___ besuchst du am Sonntag? – Meine Oma.',['Wer','Wen','Was','Wo'],1,'Person as object → wen.'),
+ M('___ kommt heute? – Der Lehrer.',['Wen','Wer','Was','Wann'],1,'Subject → wer.'),
+ M('___ trinkst du? – Einen Tee.',['Wen','Wer','Was','Wie'],2,'Thing → was.'),
+ M('___ siehst du dort? – Den Lehrer.',['Wer','Wen','Was','Wo'],1),
+ M('Which sentence is correct?',['Das ist einen Apfel.','Das ist ein Apfel.','Das sind einen Apfel.','Das ist einem Apfel.'],1,'No Akkusativ after sein.'),
+ M('Ich kaufe ___ Apfel und ___ Banane.',['ein / eine','einen / eine','einen / einen','eine / ein'],1,'der Apfel → einen; die Banane stays eine.')
+],
+num:[
+ G('17 → ___','siebzehn','sieb-, not sieben-.'),
+ G('16 → ___','sechzehn','sech-, not sechs-.'),
+ G('30 → ___','dreißig','With ß, never z.'),
+ G('70 → ___','siebzig'),
+ G('60 → ___','sechzig'),
+ G('21 → ___','einundzwanzig','Unit first: ein-und-zwanzig.'),
+ G('36 → ___','sechsunddreißig'),
+ G('61 → ___','einundsechzig'),
+ G('99 → ___','neunundneunzig'),
+ G('45 → ___','fünfundvierzig'),
+ G('88 → ___','achtundachtzig'),
+ G('71 → ___','einundsiebzig'),
+ G('12 → ___','zwölf'),
+ G('100 → ___','hundert|einhundert'),
+ G('145 → ___','hundertfünfundvierzig|einhundertfünfundvierzig','One word.'),
+ G('2026 → ___','zweitausendsechsundzwanzig'),
+ G('3,80 € → ___','drei Euro achtzig'),
+ G('12,50 € → ___','zwölf Euro fünfzig'),
+ G('0,90 € → ___','neunzig Cent'),
+ G('2,49 € → ___','zwei Euro neunundvierzig'),
+ G('7:30, informally → ___','halb acht','halb points to the next hour.'),
+ G('14:15, informally → ___','Viertel nach zwei','Informal time uses 1–12.'),
+ G('9:45, informally → ___','Viertel vor zehn'),
+ G('18:20, informally → ___','zwanzig nach sechs'),
+ G('11:25, informally → ___','fünf vor halb zwölf'),
+ G('8:35, informally → ___','fünf nach halb neun'),
+ G('17:15, informally (your test!) → ___','Viertel nach fünf'),
+ G('6:45, informally → ___','Viertel vor sieben'),
+ G('12:30, informally → ___','halb eins'),
+ G('21:10, informally → ___','zehn nach neun'),
+ G('8:55, informally → ___','fünf vor neun'),
+ G('15:35, informally → ___','fünf nach halb vier'),
+ G('13:00, informally → ___','eins|ein Uhr','Es ist eins, or Es ist ein Uhr.'),
+ G('6:58, informally → ___','kurz vor sieben'),
+ G('2:25, informally → ___','fünf vor halb drei'),
+ G('14:15, officially → ___','vierzehn Uhr fünfzehn','Official: 0–24, then Uhr, then the minutes.'),
+ G('18:20, officially → ___','achtzehn Uhr zwanzig'),
+ G('17:15, officially → ___','siebzehn Uhr fünfzehn'),
+ G('20:30, officially → ___','zwanzig Uhr dreißig'),
+ G('9:45, officially → ___','neun Uhr fünfundvierzig'),
+ M('„halb drei“ is:',['3:30','2:30','2:15','3:15'],1,'halb drei = halfway to three.'),
+ M('„Viertel vor acht“ is:',['8:15','7:15','7:45','8:45'],2),
+ M('„fünf nach halb zehn“ is:',['10:35','9:35','9:25','10:05'],1),
+ M('„zwanzig vor zwölf“ is:',['11:40','12:20','11:20','12:40'],0),
+ M('Ich lerne drei ___.',['Uhr','Stunden','Stunde','Zeit'],1,'Uhr = clock time, Stunde(n) = duration.'),
+ M('Es ist drei ___.',['Stunden','Uhr','Stunde','Uhren'],1),
+ M('How do you spell 16?',['sechszehn','sechzehn','sechsehn','sexzehn'],1),
+ M('How do you spell 30?',['dreizig','dreißig','dreisig','dreizehn'],1),
+ M('„Wie spät ist es?“ asks for:',['the date','the time','the price','your age'],1),
+ CL(4,15,'Viertel nach vier'),CL(9,30,'halb zehn','halb looks ahead to the next hour.'),CL(10,45,'Viertel vor elf'),CL(1,20,'zwanzig nach eins'),CL(6,25,'fünf vor halb sieben'),CL(7,35,'fünf nach halb acht'),CL(11,50,'zehn vor zwölf'),CL(3,0,'drei|drei Uhr'),CL(2,30,'halb drei','Not halb zwei: halb looks ahead to three.'),CL(12,5,'fünf nach zwölf'),CL(5,15,'Viertel nach fünf','Your test time: 17:15.')
+],
+days:[
+ PX('Montag',1),PX('acht Uhr',0),PX('Nacht',3,'The exception: in der Nacht.'),PX('Juli',2,'Months and seasons: im.'),PX('Wochenende',1),PX('Abend',1),PX('halb acht',0),PX('Dezember',2),PX('Nachmittag',1),PX('Sommer',2),PX('Freitagabend',1),PX('Viertel nach fünf',0),PX('Morgen',1,'der Morgen → am Morgen.'),
+ G('am Montag → every Monday: ___','montags','Habit words are lowercase.'),
+ G('am Abend → every evening: ___','abends'),
+ G('am Morgen → every morning: ___','morgens'),
+ G('in der Nacht → every night: ___','nachts'),
+ G('am Nachmittag → every afternoon: ___','nachmittags'),
+ M('The day after Mittwoch:',['Dienstag','Donnerstag','Freitag','Montag'],1),
+ M('The day before Sonntag:',['Samstag','Freitag','Montag','Donnerstag'],0),
+ M('“Tomorrow morning” is:',['morgen Morgen','morgen früh','am Morgen','morgens'],1),
+ M('“This evening” is:',['heute Abend','heute abend','am heute Abend','abends heute'],0,'Abend is a noun here, so a capital A.'),
+ M('„übermorgen“ means:',['yesterday','the day after tomorrow','tomorrow morning','every morning'],1),
+ M('Ich arbeite ___ Montag ___ Freitag.',['von … bis','um … bis','am … am','im … bis'],0),
+ M('All days of the week are:',['der','die','das','it depends'],0),
+ M('Which is written correctly?',['am montag','Am montag','am Montag','am MONTAG'],2,'Days are nouns: capital letter.'),
+ M('„der Vormittag“ is roughly:',['6–10 h','10–12 h','14–18 h','18–22 h'],1),
+ M('„montags“ means:',['this Monday','every Monday','last Monday','on Monday morning'],1),
+ M('Friday evening (one occasion):',['am Freitag Abend','am Freitagabend','am Abend Freitag','freitags Abend'],1,'Day + period = one word.')
+],
+intro:[
+ M('___ wohnst du? – In Berlin.',['Wo','Woher','Wohin','Wann'],0),
+ M('___ kommst du? – Aus Frankreich.',['Wo','Woher','Wohin','Wer'],1),
+ M('___ gehst du? – Ins Kino.',['Wo','Woher','Wohin','Was'],2),
+ M('___ beginnt der Kurs? – Um sieben.',['Wo','Wann','Wie','Was'],1),
+ M('___ Geschwister hast du? – Zwei.',['Wie','Wie viele','Was','Wann'],1),
+ M('___ kostet das? – 3,50 Euro.',['Wie','Was','Wo','Wie viele'],1),
+ M('___ heißt du? – Luca.',['Wer','Was','Wie','Wo'],2),
+ M('___ ist das? – Das ist mein Bruder.',['Wen','Wer','Was','Wie'],1),
+ M('___ lernst du Deutsch? – Ich studiere in Berlin.',['Wann','Warum','Was','Wohin'],1),
+ M('___ Sprachen sprichst du?',['Was','Welche','Wie','Wer'],1),
+ T('Write the question (du). Answer: Ich heiße Luca.','Wie heißt du?'),
+ T('Write the question (du). Answer: Ich komme aus Frankreich.','Woher kommst du?'),
+ T('Write the question (du). Answer: Ich wohne in Berlin.','Wo wohnst du?'),
+ T('Write the question (du). Answer: Ich spreche Französisch und Englisch.',['Welche Sprachen sprichst du?','Was sprichst du?']),
+ T('Write the question (du). Answer: Ich bin 20 Jahre alt.','Wie alt bist du?'),
+ T('Write the question (du). Answer: Ja, ich habe einen Bruder.',['Hast du Geschwister?','Hast du einen Bruder?']),
+ T('Write the question (du). Answer: Ich bin Student.',['Was machst du?','Was machst du beruflich?','Was bist du von Beruf?']),
+ M('Ich komme aus ___ Schweiz.',['— (nothing)','die','der','den'],2,'aus der Schweiz, aus der Türkei, aus den USA.'),
+ M('Ich komme aus ___ USA.',['der','den','die','— (nothing)'],1),
+ M('Which is correct?',['Ich komme aus der Frankreich.','Ich komme aus Frankreich.','Ich komme von Frankreich.','Ich komme in Frankreich.'],1),
+ M('A man from France says: „Ich bin ___.“',['Französisch','Franzose','ein Franzose','Frankreich'],1,'Nationality without an article. Französisch is the language.'),
+ M('„Ich spreche ___.“',['Franzose','Französin','Französisch','Frankreich'],2),
+ M('A formal goodbye:',['Tschüss','Auf Wiedersehen','Hallo','Bis bald'],1),
+ M('“Nice to meet you”:',['Freut mich!','Wie geht’s?','Bis bald!','Guten Tag!'],0),
+ M('It’s 8 pm. You greet someone:',['Guten Morgen','Guten Tag','Guten Abend','Gute Nacht'],2),
+ M('Which is a correct yes/no question?',['Du wohnst in Berlin?','Wohnst du in Berlin?','Wohnst in Berlin du?','In Berlin wohnst du?'],1,'Yes/no question: the verb comes first.'),
+ M('„Was machst du beruflich?“ –',['Ich bin ein Student.','Ich bin Student.','Ich bin der Student.','Ich Student.'],1,'No article with jobs.'),
+ M('„Wie geht’s?“ – the best informal reply:',['Gut, danke. Und Ihnen?','Gut, danke. Und dir?','Ich heiße Luca.','Freut mich.'],1)
+],
+hobby:[
+ M('Ich ___ gern Fußball.',['mache','spiele','gehe','höre'],1,'Ball games and instruments → spielen.'),
+ M('Ich ___ Yoga.',['spiele','mache','gehe','höre'],1,'Sport and Yoga → machen.'),
+ M('Ich ___ gern schwimmen.',['mache','spiele','gehe','fahre'],2,'gehen + schwimmen, joggen, tanzen.'),
+ M('Ich ___ gern Musik. (listen)',['spiele','mache','höre','gehe'],2),
+ M('Ich ___ Gitarre.',['mache','spiele','gehe','höre'],1),
+ M('Am Wochenende ___ ich ins Konzert.',['mache','spiele','gehe','höre'],2),
+ M('Ich ___ gern Freunde.',['treffe','spiele','mache','gehe'],0),
+ M('Ich ___ gern Rad.',['spiele','fahre','gehe','mache'],1),
+ M('Ich ___ Pizza. (like + noun)',['mag','gern','möchte gern','spiele'],0,'mögen + noun; gern goes with a verb.'),
+ M('Ich esse ___ Pizza.',['mag','gern','lieber gern','mögen'],1),
+ M('From most often to least often:',['oft > immer > nie','immer > oft > manchmal > selten > nie','manchmal > oft > nie','selten > oft > immer'],1),
+ M('„selten“ means:',['often','sometimes','rarely','never'],2),
+ G('You prefer football: Ich spiele ___ Fußball.','lieber','gern → lieber → am liebsten.'),
+ G('Most of all you like music: ___ höre ich Musik.','Am liebsten','The verb stays second after Am liebsten.'),
+ G('Ich ___ nicht gern. (kochen)','koche'),
+ G('Kannst du tanzen? – Ja, ich ___ gut tanzen.','kann'),
+ T('Add gern: Ich spiele Tennis.','Ich spiele gern Tennis.','gern comes right after the verb.'),
+ T('Say that you don’t like reading.','Ich lese nicht gern.'),
+ T('Ask a friend if they can dance.','Kannst du tanzen?','Modal verb first, infinitive at the end.'),
+ O('Build the sentence.',['Basketball','ich','Am liebsten','spiele'],'Am liebsten spiele ich Basketball.','The verb stays in position 2.'),
+ O('Build the sentence.',['tanzen','kann','Ich','gut'],'Ich kann gut tanzen.','Modal second, infinitive at the end.'),
+ O('Build the sentence.',['kochen','Er','nicht','kann'],'Er kann nicht kochen.'),
+ O('Build the sentence.',['ich','In meiner Freizeit','gern','lese'],'In meiner Freizeit lese ich gern.')
+],
+week:[
+ O('Start with the time phrase.',['Deutschkurs','ich','Am Montag','habe'],'Am Montag habe ich Deutschkurs.','Time phrase first, then the verb, then the subject.'),
+ O('Start with the time.',['auf','stehe','Um sieben Uhr','ich'],'Um sieben Uhr stehe ich auf.','The prefix auf goes to the end.'),
+ O('Start with the day.',['ein','kaufe','ich','Am Samstag'],'Am Samstag kaufe ich ein.'),
+ O('Ask the question.',['du','frühstückst','Wann'],'Wann frühstückst du?'),
+ O('Build the sentence.',['dusche','ich','Dann'],'Dann dusche ich.'),
+ O('Start with the time phrase.',['fern','sehe','Am Abend','ich'],'Am Abend sehe ich fern.'),
+ O('Build the sentence.',['an','meine Mutter','rufe','Ich'],'Ich rufe meine Mutter an.'),
+ O('Start with the day.',['aus','gehe','Am Freitag','ich'],'Am Freitag gehe ich aus.'),
+ O('Start with the time span.',['Unterricht','habe','Von neun bis zwölf','ich'],'Von neun bis zwölf habe ich Unterricht.'),
+ O('Start with the time phrase.',['lange','schlafe','Am Wochenende','ich'],'Am Wochenende schlafe ich lange.'),
+ O('Build the sentence.',['habe','ich','Montags','Deutschkurs'],'Montags habe ich Deutschkurs.'),
+ M('Which is correct?',['Am Montag ich spiele Tennis.','Am Montag spiele ich Tennis.','Am Montag spiele Tennis ich.','Am Montag ich Tennis spiele.'],1),
+ M('Ich frühstücke um acht, dann ___ zur Uni.',['ich fahre','fahre ich','fahren ich','ich fähre'],1,'After dann the verb comes before the subject.'),
+ M('Am Abend koche ich und ___.',['sehe ich fern','ich sehe fern','ich fernsehe','fern sehe ich'],1,'und doesn’t move the verb.'),
+ M('Which is correct?',['Ich aufstehe um sieben.','Ich stehe um sieben auf.','Ich stehe auf um sieben.','Um sieben ich stehe auf.'],1),
+ M('Which verb is NOT separable?',['aufstehen','einkaufen','frühstücken','fernsehen'],2),
+ G('Ich stehe um halb acht ___.','auf'),
+ G('Am Samstag ___ ich ___. (einkaufen)',['kaufe','ein']),
+ G('Am Abend ___ ich ___. (fernsehen)',['sehe','fern']),
+ G('Er ___ um sechs Uhr ___. (aufstehen)',['steht','auf']),
+ G('Ich ___ meine Mutter ___. (anrufen)',['rufe','an']),
+ M('Hast du am Samstag Zeit? – Nein, ___.',['leider nicht','leider kein','nicht leider','kein Zeit'],0),
+ M('„Gehen wir am Freitag ins Kino?“ – a good reply:',['Gute Idee! Um wie viel Uhr?','Ich bin Kino.','Ja, ich gehe Kino.','Doch, Freitag.'],0)
+],
+shop:[
+ M('Seller: „Was darf es sein?“ You:',['Mit Karte, bitte.','Ich hätte gern ein Kilo Tomaten.','Nein danke, das ist alles.','Das macht vier Euro.'],1),
+ M('Seller: „Sonst noch etwas?“ (you’re done)',['Ja, gern.','Nein danke, das ist alles.','Bar, bitte.','Was kostet das?'],1),
+ M('Seller: „Bar oder mit Karte?“',['Mit Karte, bitte.','Ein Kilo, bitte.','Das ist alles.','Ich hätte gern Käse.'],0),
+ M('Ask the price of the apples:',['Was kostet die Äpfel?','Was kosten die Äpfel?','Wie viel kostet Äpfel?','Was kostet Äpfel?'],1,'Plural → kosten.'),
+ M('Was ___ der Käse?',['kosten','kostet','kostest','macht'],1),
+ M('Which is correct?',['zwei Kilos Äpfel','zwei Kilo von Äpfeln','zwei Kilo Äpfel','zwei Kilo Apfel'],2,'Kilo stays singular; no von.'),
+ M('drei ___ Wasser',['Flasche','Flaschen','Flaschens','Liter von'],1,'Feminine units take a plural.'),
+ M('ein ___ Milch',['Liter','Stück','Packung','Dose'],0),
+ M('eine ___ Nudeln',['Stück','Packung','Liter','Kilo'],1),
+ M('ein ___ Kuchen',['Stück','Flasche','Dose','Liter'],0),
+ M('„ein Pfund“ is:',['1 kg','500 g','250 g','100 g'],1),
+ M('Where do you buy Brötchen?',['die Metzgerei','die Bäckerei','die Apotheke','die Bibliothek'],1),
+ M('Where do you buy Wurst and Fleisch?',['die Bäckerei','die Metzgerei','das Café','die Mensa'],1),
+ M('Leider haben wir ___ Erdbeeren mehr.',['keinen','keine','nicht','kein'],1),
+ M('Tut mir leid, wir haben ___ Apfelkuchen mehr.',['kein','keine','keinen','nicht'],2),
+ M('Das ___ 4,10 Euro.',['macht','kosten','ist kosten','zahlt'],0,'Das macht … = that comes to …'),
+ M('„Sonst noch etwas?“ means:',['Anything else?','Is that all wrong?','Cash or card?','What would you like?'],0),
+ M('Your shopping list is:',['der Einkaufszettel','die Rechnung','das Rezept','der Kassenzettel'],0),
+ G('Was ___ es sein? (the seller asks)','darf'),
+ G('Ich ___ gern ein Kilo Tomaten.','hätte','Ich hätte gern … = I would like …'),
+ G('Ich nehme ___ Gurke (die) und ___ Salat (der).',['eine','einen']),
+ G('Gut, dann ___ ich 200 Gramm. (nehmen)','nehme'),
+ G('Kann ich mit Karte ___?','zahlen|bezahlen'),
+ G('Im Café: Ich ___ einen Kaffee und ein Stück Kuchen. (möchten)','möchte'),
+ G('Ich ___ keinen Nusskuchen. (mögen)','mag'),
+ G('Was ___ du? (nehmen)','nimmst')
+],
+lesen:[
+ ...[TF('Mia kommt aus Deutschland.',0,'Sie kommt aus Österreich, aus Graz.'),TF('Sie ist Studentin.',1,'Sie studiert Informatik.'),TF('Sie steht um 6:30 Uhr auf.',1,'halb sieben = 6:30.'),TF('Sie arbeitet jeden Tag im Café.',0,'Nur dienstags und donnerstags.'),TF('Mia kocht gern.',0,'„Ich koche nicht gern.“'),TF('Am Samstag kauft sie auf dem Markt ein.',1),TF('Am Sonntag steht sie früh auf.',0,'Sie schläft bis zehn.'),M('Wann frühstückt Mia?',['Um halb sieben.','Um sieben.','Um neun.','Um zwölf.'],1),M('Von wann bis wann hat sie Vorlesungen?',['Von sieben bis neun.','Von neun bis zwölf.','Von drei bis sieben.','Von zwölf bis drei.'],1),M('Was macht sie in ihrer Freizeit?',['Sie kocht und tanzt.','Sie spielt Volleyball und liest.','Sie arbeitet im Café.','Sie spielt Tennis.'],1)].map(q=>({...q,p:'mia'})),
+ ...[TF('Jonas hat am Samstag Vorlesungen.',0,'Am Samstag hat er keine Vorlesungen.'),TF('Er steht um 9 Uhr auf.',1),TF('Er kauft zwei Kilo Äpfel.',0,'Er kauft ein Kilo.'),TF('Der Käse kostet drei Euro fünfzig.',1),TF('Lea isst gern Käse.',0,'Lea mag keinen Käse.'),TF('Auf dem Markt bezahlt Jonas mit Karte.',0,'Auf dem Markt bezahlt er bar.'),M('Was kauft Jonas in der Bäckerei?',['Erdbeeren und Käse','Vier Brötchen und einen Kuchen','Ein Kilo Äpfel','Ein Brot und Milch'],1),M('Warum kauft Jonas keine Erdbeeren?',['Sie sind zu teuer.','Lea mag keine Erdbeeren.','Im Dezember gibt es keine Erdbeeren.','Er hat kein Geld.'],2),M('Was machen Jonas und Lea am Abend?',['Sie kochen.','Sie gehen auf den Markt.','Sie sehen fern.','Sie gehen ins Kino.'],2)].map(q=>({...q,p:'jonas'})),
+ ...[TF('Sophie kommt aus Frankreich.',0,'Sie kommt aus der Schweiz, aus Genf.'),TF('Sie studiert Marketing.',1),TF('Am Dienstagabend arbeitet sie in einem Restaurant.',1),TF('Der Deutschkurs beginnt um 19 Uhr.',1,'um sieben Uhr (abends) = 19 Uhr.'),TF('Sophie kocht gern.',0,'Sie kocht nicht gern, aber sie backt gern Kuchen.'),TF('Sophie schreibt in der Sie-Form.',0,'Sie schreibt „du“: „wie du“, „Hast du …?“'),M('Was macht Sophie freitags?',['Sie arbeitet.','Sie geht schwimmen.','Sie tanzt.','Sie hat Unterricht.'],1),M('Was möchte Sophie am Samstag machen?',['Ins Kino gehen','Mit Luca auf den Markt gehen','Kuchen backen','Schwimmen gehen'],1),M('Wie viele Sprachen spricht Sophie?',['zwei','drei','vier','eine'],1)].map(q=>({...q,p:'sophie'})),
+ ...[M('Wann steht Tom am Mittwoch auf?',['Um Viertel vor sieben.','Um Viertel nach sieben.','Um halb acht.','Um sieben.'],1,'7:15 = Viertel nach sieben.'),M('Von wann bis wann ist Tom an der Uni?',['Von acht bis zwölf.','Von halb neun bis zwölf.','Von halb acht bis zwölf.','Von halb neun bis eins.'],1,'8:30 = halb neun.'),M('Was macht Tom am Mittwochnachmittag?',['Er lernt in der Bibliothek.','Er arbeitet im Café.','Er spielt Tennis.','Er kauft ein.'],1),M('Wann spielt Tom Tennis?',['Am Montag von drei bis sechs.','Am Freitag von drei bis sechs.','Am Samstag um elf.','Am Freitag um acht.'],1),M('Was macht Tom am Samstag um elf Uhr?',['Er steht auf.','Er geht auf eine Party.','Er kauft ein.','Er kocht.'],2),TF('Am Montagabend geht Tom ins Kino.',0,'Am Montag um 20 Uhr kocht er. Ins Kino geht er am Mittwoch.'),TF('Am Freitag isst Tom in der Mensa.',0,'Am Freitag um 13 Uhr steht „–“.'),TF('Am Samstag steht Tom nicht um 7:15 Uhr auf.',1)].map(q=>({...q,p:'tom'}))
+]};
+
+const Q=[],QI={},BY={},TOPI={};
+TOP.forEach(t=>{TOPI[t.id]=t;BY[t.id]=[];RAW[t.id].forEach((q,i)=>{q.id=t.id+'-'+i;q.t=t.id;Q.push(q);QI[q.id]=q;BY[t.id].push(q)})});
+const PASS=Object.keys(P);
+/* pictures for questions: the noun itself for der/die/das, otherwise any drawn noun named in the prompt */
+{const names=Object.keys(ICONS).concat(Object.keys(ALIAS));const re=new RegExp('(?<!\\p{L})('+names.join('|')+')(?!\\p{L})','gu');
+ Q.forEach(q=>{if(q.k==='gen'){const k=q.q==='Uhr'?'Uhr':(ICONS[q.q]?q.q:ALIAS[q.q]);if(k)q.img=[k];return}if(q.t==='lesen'||q.t==='days'||q.t==='num')return;const f=[];for(const m of q.q.matchAll(re)){const k=ALIAS[m[1]]||m[1];if(!f.includes(k))f.push(k)}if(f.length)q.img=f.slice(0,3)});}
+const timeOf=q=>{if(q.clk)return q.clk;if(q.t!=='num')return null;const m=q.q.match(/^(\d{1,2}):(\d{2})/);return m?[+m[1],+m[2]]:null};
+
+/* ---------- rule diagrams ---------- */
+const VIS={
+ stem:()=>{const PN=['ich','du','er/sie/es','wir','ihr','sie/Sie'];const V=[['fahren','a → ä',['fahre','f<em>ä</em>hrst','f<em>ä</em>hrt','fahren','fahrt','fahren'],[1,2]],['essen','e → i',['esse','<em>i</em>sst','<em>i</em>sst','essen','esst','essen'],[1,2]],['lesen','e → ie',['lese','l<em>ie</em>st','l<em>ie</em>st','lesen','lest','lesen'],[1,2]],['wissen','singular',['w<em>ei</em>ß','w<em>ei</em>ßt','w<em>ei</em>ß','wissen','wisst','wissen'],[0,1,2]]];
+  return `<div class="stemv">${V.map(([v,c,f,hot])=>`<div class="sv"><div class="svh"><b>${v}</b><span>${c}</span></div>${f.map((x,i)=>`<div class="svr${hot.includes(i)?' hot':''}"><span>${PN[i]}</span><span>${x}</span></div>`).join('')}</div>`).join('')}</div><p class="vcap">Only the highlighted rows change: du and er/sie/es. wissen changes in the whole singular, and ich weiß, er weiß have no ending.</p>`},
+ articles:()=>`<div class="scroll"><table class="t"><thead><tr><th></th><th>der · m</th><th>die · f</th><th>das · n</th><th>Plural</th></tr></thead><tbody><tr><td>Nominativ<br><small>wer? was?</small></td><td>der<br>ein<br>kein</td><td>die<br>eine<br>keine</td><td>das<br>ein<br>kein</td><td>die<br>–<br>keine</td></tr><tr><td>Akkusativ<br><small>wen? was?</small></td><td class="chg">den<br>einen<br>keinen</td><td>die<br>eine<br>keine</td><td>das<br>ein<br>kein</td><td>die<br>–<br>keine</td></tr></tbody></table></div><p class="vcap">Only the highlighted box changes. mein and dein follow ein: Ich besuche <b>meinen</b> Bruder.</p>`,
+ nk:()=>`<div class="flow"><div class="fq">Is it a noun with <b>ein</b> or with <b>no article</b>?</div><div class="fsplit"><div class="fb2 y"><span class="fl">yes</span><div class="fo">kein<small>+ the ending ein would have</small></div><p>kein Auto · keine Zeit<br>keinen Kaffee · keine Äpfel</p></div><div class="fb2 n"><span class="fl">no</span><div class="fo">nicht</div><p>verbs · adjectives · gern · places · names · nouns with der/die/das</p></div></div><p class="vcap"><b>Doch!</b> means yes to a negative question: Hast du keinen Hunger? – Doch!</p></div>`,
+ duSie:()=>{const a=['Wie <b>heißt du</b>?','Woher <b>kommst du</b>?','<b>Hast du</b> Zeit?','Wie ist <b>deine</b> Nummer?','Gut, und <b>dir</b>?'],b=['Wie <b>heißen Sie</b>?','Woher <b>kommen Sie</b>?','<b>Haben Sie</b> Zeit?','Wie ist <b>Ihre</b> Nummer?','Gut, und <b>Ihnen</b>?'];
+  return `<div class="dusie"><div class="ds"><h4>du</h4><p class="who">friends, family, classmates</p>${a.map(s=>`<p class="bub">${s}</p>`).join('')}</div><div class="ds f"><h4>Sie</h4><p class="who">teacher, shop staff, strangers</p>${b.map(s=>`<p class="bub">${s}</p>`).join('')}</div></div><p class="vcap">Sie: capital S, the -en verb form, no stem change. sie ist = she is · sie sind = they are · Sie sind = you are.</p>`},
+ pronMap:()=>`<div class="pmap">${[['Käse','der Käse','er','ihn'],['Banane','die Banane','sie','sie'],['Brot','das Brot','es','es']].map(([k,n,a,b])=>`<div class="pm">${ico(k)}<b>${n}</b><span>→ <i>${a}</i> ist gut.</span><span>Ich kaufe <i>${b}</i>.</span></div>`).join('')}</div><p class="vcap">“It” follows the noun’s gender. Only er changes in the Akkusativ: ihn.</p>`,
+ akk:()=>`<div class="sent"><div class="sb s"><b>Der Mann</b><small>Nominativ · wer?</small></div><div class="sb v"><b>trinkt</b><small>verb</small></div><div class="sb ob"><b>den Kaffee.</b><small>Akkusativ · wen? was?</small></div></div><div class="chips">${[['der','den'],['ein','einen'],['kein','keinen'],['mein','meinen']].map(([a,b])=>`<span>${a} → <b>${b}</b></span>`).join('')}<span class="same">die · das · plural: no change</span></div><p class="vcap">The Akkusativ comes after haben, kaufen, brauchen, möchten, nehmen, essen, trinken, mögen, sehen, suchen, besuchen and es gibt. Never after sein: Das ist <b>ein</b> Apfel.</p>`,
+ clockBig:()=>`<div class="clkv">${clock(8,30,{arcs:1})}<div class="clkl"><p><i class="sw a1"></i><b>:05 to :20 · nach</b> + this hour<br><span>fünf nach acht · Viertel nach acht · zwanzig nach acht</span></p><p><i class="sw a2"></i><b>:25 to :35 · halb</b> + next hour<br><span>fünf vor halb neun · halb neun · fünf nach halb neun</span></p><p><i class="sw a3"></i><b>:40 to :55 · vor</b> + next hour<br><span>zwanzig vor neun · Viertel vor neun · fünf vor neun</span></p><p class="big1">halb neun = 8:30, never 9:30</p></div></div>`,
+ timeline:()=>{const seg=[['Nacht',0,6,'#1d2a5c'],['Morgen',6,10,'#ffd166'],['Vormittag',10,12,'#ffe8a3'],['Mittag',12,14,'#fff1c1'],['Nachmittag',14,18,'#ffb36b'],['Abend',18,22,'#e2725b'],['Nacht',22,24,'#1d2a5c']];
+  return `<div class="tl"><div class="tlbar"><div class="tlseg">${seg.map(([n,a,b,c])=>`<i style="left:${a/24*100}%;width:${(b-a)/24*100}%;background:${c}" title="${n}"></i>`).join('')}</div><span class="tlm" style="left:${17.25/24*100}%"><b>17:15 test</b></span></div><div class="tlt">${[0,6,10,12,14,18,22,24].map(h=>`<span style="left:${h/24*100}%">${h}</span>`).join('')}</div></div><div class="scroll"><table class="t"><thead><tr><th></th><th>once</th><th>every time</th></tr></thead><tbody>${[['der Morgen','6–10','am Morgen','morgens'],['der Vormittag','10–12','am Vormittag','vormittags'],['der Mittag','12–14','am Mittag','mittags'],['der Nachmittag','14–18','am Nachmittag','nachmittags'],['der Abend','18–22','am Abend','abends'],['die Nacht','22–6','<b>in der</b> Nacht','nachts']].map(([a,b,c,d])=>`<tr><td>${a} <small>${b}</small></td><td>${c}</td><td>${d}</td></tr>`).join('')}</tbody></table></div>`},
+ week:()=>{const D=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];return `<div class="wk">${D.map((d,i)=>`<div class="${i===3?'on':''}"><b>${d.slice(0,2)}</b><span>${d}</span>${i===3?'<small>Test</small>':''}</div>`).join('')}</div><div class="chips">${[['um','acht Uhr, halb neun'],['am','Montag, Wochenende, Abend'],['im','Juli, Sommer'],['in der','Nacht'],['von … bis','neun bis zwölf']].map(([p,e])=>`<span><b>${p}</b> ${e}</span>`).join('')}</div>`},
+ nums:()=>`<div class="nums">${[['16','<em>sech</em>zehn','not sechs-'],['17','<em>sieb</em>zehn','not sieben-'],['30','drei<em>ß</em>ig','ß, never z'],['60','<em>sech</em>zig','not sechs-'],['70','<em>sieb</em>zig','not sieben-'],['21','<em>ein</em>undzwanzig','unit first: 1 + 20'],['99','<em>neun</em>undneunzig','one word'],['3,50 €','drei Euro fünfzig','comma for cents'],['0,80 €','achtzig Cent','under 1 €: Cent']].map(([n,w,c])=>`<div class="nb"><b>${n}</b><span>${w}</span><small>${c}</small></div>`).join('')}</div>`,
+ qw:()=>`<div class="qw">${[['Wer?','who','Das ist Anna.'],['Was?','what','Ich studiere.'],['Wo?','where','In Berlin.'],['Woher?','where from','Aus Frankreich.'],['Wohin?','where to','Ins Kino.'],['Wann?','when','Am Freitag.'],['Wie?','how','Gut, danke.'],['Wie viele?','how many','Zwei.'],['Warum?','why','Ich studiere hier.'],['Welche?','which','Französisch.']].map(([w,e,a])=>`<div><b>${w}</b><small>${e}</small><span>${a}</span></div>`).join('')}</div><p class="vcap">Question word first, verb second: Wo wohnst du? A yes/no question starts with the verb: Wohnst du in Berlin?</p>`,
+ hobby:()=>`<div class="steps">${[['gern','Ich spiele gern Tennis.',1],['lieber','Ich spiele lieber Fußball.',2],['am liebsten','Am liebsten spiele ich Basketball.',3]].map(([w,s,h])=>`<div class="st"><i style="height:${h*24}px;opacity:${.45+h*.18}"></i><b>${w}</b><span>${s}</span></div>`).join('')}</div><div class="scroll"><table class="t eq4"><thead><tr><th>spielen</th><th>machen</th><th>gehen</th><th>other verbs</th></tr></thead><tbody><tr><td>Fußball, Tennis</td><td>Sport, Yoga</td><td>schwimmen, joggen</td><td>Musik hören</td></tr><tr><td>Gitarre, Klavier</td><td>Musik, Fotos</td><td>ins Kino, ins Konzert</td><td>Freunde treffen</td></tr><tr><td>Karten</td><td>–</td><td>tanzen, essen</td><td>Rad fahren</td></tr></tbody></table></div><p class="vcap">gern goes with a verb (Ich koche gern), mögen with a noun (Ich mag Pizza). Negative: nicht gern.</p>`,
+ bracket:()=>{const R=[['Ich','stehe','um sieben Uhr','auf.'],['Um sieben Uhr','stehe','ich','auf.'],['Am Montag','habe','ich Deutschkurs.',''],['Am liebsten','spiele','ich Basketball.',''],['Ich','kann','gut','tanzen.'],['Wo','wohnst','du?','']];
+  return `<div class="scroll"><div class="brk"><span class="h">Position 1</span><span class="h">Verb</span><span class="h"></span><span class="h">End</span>${R.map(r=>`<span class="sp"></span><span class="c p1">${r[0]}</span><span class="c p2">${r[1]}</span><span class="c pm2">${r[2]}</span><span class="c${r[3]?' pe':''}">${r[3]}</span>${r[3]?'<i class="bln"></i>':''}`).join('')}</div></div><p class="vcap">Same after dann, danach, heute, montags. Not after und, aber, oder. A yes/no question starts with the verb: Wohnst du in Berlin?</p>`},
+ shop:()=>{const L=[['Guten Tag! Was darf es sein?','Verkäufer'],['Ich hätte gern ein Kilo Äpfel.','Sie'],['Gern. Sonst noch etwas?','Verkäufer'],['Was kosten die Tomaten?','Sie'],['Ein Kilo kostet 3,20 €.','Verkäufer'],['Dann nehme ich ein Pfund. Das ist alles.','Sie'],['Das macht 4,40 €. Bar oder mit Karte?','Verkäufer'],['Mit Karte, bitte.','Sie']];
+  return `<div class="shopv"><div class="zettel"><p class="zt">Einkaufszettel</p>${[['Apfel','1 Kilo Äpfel'],['Tomate','1 Pfund Tomaten'],['Käse','200 Gramm Käse'],['Wasser','2 Flaschen Wasser'],['Milch','1 Liter Milch'],['Brötchen','4 Brötchen']].map(([k,t])=>`<p>${ico(k)}<span>${t}</span></p>`).join('')}</div><div><ol class="dlg">${L.map(([t,w])=>`<li class="${w==='Sie'?'k':'v'}"><small>${w}</small>${t}</li>`).join('')}</ol>${sayBtn(L.map(l=>l[0]).join(' '),'Hear the dialogue')}</div></div><p class="vcap">No von, and units stay singular: zwei Kilo Äpfel, 200 Gramm Käse. Feminine units take a plural: zwei Flaschen Wasser.</p>`},
+ lesen:()=>`<ol class="tips"><li>Read the questions first, then the text.</li><li>Underline names, days, times and numbers: most richtig/falsch traps hide there (halb sieben = 6:30).</li><li>falsch also means the text says something different: dienstags is not jeden Tag.</li><li>Watch negations: nicht gern, keinen Käse, keine Vorlesungen.</li></ol>`
+};
+const RULES={konj:['Verb endings and stem changes',()=>`<p class="vcap" style="margin:0 0 10px">Endings: <b>-e, -st, -t, -en, -t, -en</b>. Must-know: sein, haben, mögen, wissen.</p>${VIS.stem()}`],pron:['du or Sie, and “it” = er, sie, es',()=>VIS.duSie()+VIS.pronMap()],art:['Articles: only the masculine changes',()=>VIS.articles()+'<p class="vcap">Genus clues: der = days, months, most drinks · die = most -e, -ung, -ei · das = -chen, loanwords, verbs as nouns.</p>'],neg:['nicht or kein?',()=>VIS.nk()],akk:['Akkusativ: wen oder was?',()=>VIS.akk()],num:['The everyday clock and tricky numbers',()=>VIS.clockBig()+VIS.nums()],days:['Times of day and prepositions',()=>VIS.timeline()+VIS.week()],intro:['Question words',()=>VIS.qw()],hobby:['gern, lieber, am liebsten',()=>VIS.hobby()],week:['The verb is always second',()=>VIS.bracket()],shop:['At the market',()=>VIS.shop()],lesen:['How to tackle Lesen',()=>VIS.lesen()]};
+
+/* ---------- more diagrams for the lessons ---------- */
+const PNS=['ich','du','er/sie/es','wir','ihr','sie/Sie'];
+const dlgHTML=(L,label)=>`<ol class="dlg">${L.map(([c,t])=>`<li class="${c}">${t}</li>`).join('')}</ol>${sayBtn(L.map(l=>l[1].replace(/<[^>]+>/g,'').replace(' / ',' ')).join(' '),label||'Hear the dialogue')}`;
+const TRAPLIST=[['halb points to the next hour','halb drei = 3:30','halb drei = 2:30'],['Verb second after a time phrase','Am Montag ich spiele Tennis.','Am Montag spiele ich Tennis.'],['Only masculine changes in the Akkusativ','Ich kaufe ein Apfel.','Ich kaufe einen Apfel.'],['No Akkusativ after sein','Das ist einen Apfel.','Das ist ein Apfel.'],['kein for nouns without an article','Ich habe nicht Zeit.','Ich habe keine Zeit.'],['du-forms of -s/-ß verbs and essen','du esst, du heißst, du liesst','du isst, du heißt, du liest'],['Stem change only in du and er/sie/es','ich fähre, ich liese','ich fahre, ich lese'],['mögen, möchten, wissen: no -t','er magt, er möchtet, er weißt','er mag, er möchte, er weiß'],['Spelling of 16, 17, 30, 60, 70','sechszehn, siebenzig, dreizig','sechzehn, siebzig, dreißig'],['Unit before ten from 21 to 99','zwanzigeins','einundzwanzig'],['Prepositions of time','am acht Uhr, am der Nacht','um acht Uhr, in der Nacht'],['Uhr vs. Stunde','Ich lerne drei Uhr.','Ich lerne drei Stunden.'],['Formal Sie: capital S, -en verb','Woher kommst sie?','Woher kommen Sie?'],['Nouns always take a capital','das brot, am montag','das Brot, am Montag'],['Units after numbers','zwei Kilos von Äpfeln','zwei Kilo Äpfel'],['Separable prefix goes to the end','Ich aufstehe um sieben.','Ich stehe um sieben auf.']];
+Object.assign(VIS,{
+ endings:()=>{const E=['e','st','t','en','t','en'],V=[['kauf','kaufen'],['wohn','wohnen'],['spiel','spielen']];return `<div class="scroll"><table class="t vt"><thead><tr><th></th>${V.map(v=>`<th>${v[1]}</th>`).join('')}<th>ending</th></tr></thead><tbody>${PNS.map((p,i)=>`<tr><td>${p}</td>${V.map(v=>`<td>${v[0]}<em>${E[i]}</em></td>`).join('')}<td><b>-${E[i]}</b></td></tr>`).join('')}</tbody></table></div>`},
+ tweaks:()=>`<div class="two"><div class="tw"><b>Stem in -t or -d: add -e-</b><p>du arbeit<em>e</em>st · er arbeit<em>e</em>t</p><p>du find<em>e</em>st · er find<em>e</em>t</p><p>das kost<em>e</em>t</p></div><div class="tw"><b>Stem in -s, -ß or -z: du + t</b><p>du hei<em>ßt</em> (not heißst)</p><p>du tan<em>zt</em></p><p>du rei<em>st</em></p></div></div>`,
+ irreg:()=>{const V=[['sein',['bin','bist','ist','sind','seid','sind']],['haben',['habe','hast','hat','haben','habt','haben']],['mögen',['mag','magst','mag','mögen','mögt','mögen']],['wissen',['weiß','weißt','weiß','wissen','wisst','wissen']],['möchten',['möchte','möchtest','möchte','möchten','möchtet','möchten']],['können',['kann','kannst','kann','können','könnt','können']]];return `<div class="scroll"><table class="t"><thead><tr><th></th>${V.map(v=>`<th>${v[0]}</th>`).join('')}</tr></thead><tbody>${PNS.map((p,i)=>`<tr><td>${p}</td>${V.map((v,j)=>`<td${j>=2&&(i===0||i===2)?' class="chg"':''}>${v[1][i]}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="vcap">Highlighted: no ending in ich and er/sie/es. Never „er magt“, „er weißt“, „er möchtet“.</p>`},
+ sepv:()=>[['Ich','stehe','um sieben Uhr','auf.'],['Der Test','fängt','um 17:15 Uhr','an.'],['Ich','kann','gut','kochen.']].map(r=>`<div class="posrow">${r.map((w,i)=>`<span class="${i===1?'p2':i===3?'pe':''}">${w}<small>${['position 1','verb','middle','end'][i]}</small></span>`).join('')}</div>`).join(''),
+ pronTable:()=>`<div class="scroll"><table class="t"><thead><tr><th>Nominativ</th><th>Akkusativ</th><th>English</th></tr></thead><tbody>${[['ich','mich','I / me'],['du','dich','you (one friend)'],['er','ihn','he, it (der-noun)'],['sie','sie','she, it (die-noun)'],['es','es','it (das-noun)'],['wir','uns','we / us'],['ihr','euch','you (friends)'],['sie','sie','they / them'],['Sie','Sie','you (formal)']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`,
+ sieSie:()=>`<div class="three">${[['sie ist','she is','one woman, or a die-noun'],['sie sind','they are','several people or things'],['Sie sind','you are','formal, one or several people']].map(([a,b,c])=>`<div class="tw"><b>${a}</b><p>${b}</p><small>${c}</small></div>`).join('')}</div>`,
+ genders:()=>`<div class="gcols">${[['der',['Apfel','Käse','Kaffee','Saft']],['die',['Banane','Tomate','Milch','Butter']],['das',['Brot','Brötchen','Ei','Wasser']]].map(([a,l])=>`<div class="gc"><b>${a}</b>${l.map(k=>`<span>${ico(k)}${a} ${k}</span>`).join('')}</div>`).join('')}</div>`,
+ clues:()=>`<div class="scroll"><table class="t eq4"><thead><tr><th>der</th><th>die</th><th>das</th></tr></thead><tbody><tr><td>days, months, seasons: der Montag, der Juli</td><td>most nouns in -e: die Banane, die Tomate</td><td>nouns in -chen: das Brötchen</td></tr><tr><td>times of day: der Abend (but die Nacht)</td><td>-ung, -heit, -keit, -ei, -tion: die Wohnung, die Bäckerei</td><td>verbs as nouns: das Essen</td></tr><tr><td>male people: der Student, der Lehrer</td><td>female people: die Studentin</td><td>many loanwords: das Hobby, das Handy, das Kino</td></tr><tr><td>most drinks: der Kaffee, der Tee, der Wein</td><td>numbers as nouns: die Eins</td><td>das Bier, das Wasser, das Brot, das Obst</td></tr></tbody></table></div>`,
+ plurals:()=>`<div class="pl">${[['-(e)n','most feminine nouns; -in → -innen','Tomate','die Tomate → die Tomaten'],['-s','nouns ending in a vowel, loanwords','Handy','das Handy → die Handys'],['-e / ¨-e','many short nouns','Saft','der Saft → die Säfte'],['-er / ¨-er','short neuter nouns','Ei','das Ei → die Eier'],['– / ¨','nouns in -er, -el, -chen','Apfel','der Apfel → die Äpfel']].map(([p,d,k,e])=>`<div class="plr">${ico(k)}<div><b>${p}</b><span>${e}</span><small>${d}</small></div></div>`).join('')}</div>`,
+ negTable:()=>`<div class="scroll"><table class="t eq4"><thead><tr><th>Positive</th><th>Negative</th><th>Why</th></tr></thead><tbody>${[['Ich habe ein Auto.','Ich habe <b>kein</b> Auto.','ein → kein'],['Ich trinke Kaffee.','Ich trinke <b>keinen</b> Kaffee.','no article → kein + ending'],['Wir haben Zeit.','Wir haben <b>keine</b> Zeit.','no article → kein'],['Ich esse Äpfel.','Ich esse <b>keine</b> Äpfel.','plural → keine'],['Ich komme.','Ich komme <b>nicht</b>.','verb'],['Das ist teuer.','Das ist <b>nicht</b> teuer.','adjective'],['Ich kaufe den Käse.','Ich kaufe den Käse <b>nicht</b>.','der/die/das noun'],['Das ist Anna.','Das ist <b>nicht</b> Anna.','name'],['Ich spiele gern Tennis.','Ich spiele <b>nicht gern</b> Tennis.','gern']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`,
+ doch:()=>`<div class="two"><div><ol class="dlg"><li class="v">Hast du keinen Hunger?</li><li class="k"><b>Doch</b>, ich habe Hunger!</li></ol><p class="vcap">You are hungry: doch.</p></div><div><ol class="dlg"><li class="v">Hast du keinen Hunger?</li><li class="k"><b>Nein</b>, ich habe keinen Hunger.</li></ol><p class="vcap">You agree you’re not: nein.</p></div></div>`,
+ negPairs:()=>`<div class="scroll"><table class="t eq4"><thead><tr><th>Positive</th><th>Negative</th><th>Example</th></tr></thead><tbody>${[['immer','nie','Ich esse nie zu Mittag.'],['alle','niemand','Ich kenne hier niemand.'],['etwas / alles','nichts','Ich esse nichts.'],['mit','ohne','Kaffee ohne Milch'],['schon mal','noch nie','Ich war noch nie in Wien.'],['noch','kein … mehr','Ich habe keinen Hunger mehr.']].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`,
+ akkFood:()=>`<div class="three">${[['Apfel','der Apfel','einen Apfel',1],['Banane','die Banane','eine Banane',0],['Brot','das Brot','ein Brot',0]].map(([k,n,a,c])=>`<div class="af">${ico(k)}<span>Das ist ${n.replace(/^(der|die|das)/,m=>({der:'ein',die:'eine',das:'ein'})[m])}.</span><span>Ich kaufe <b${c?' class="hlx"':''}>${a}</b>.</span></div>`).join('')}</div>`,
+ office:()=>`<div class="og">${[['Laptop','der Laptop'],['Stift','der Stift'],['Kalender','der Kalender'],['Schlüssel','der Schlüssel'],['Handy','das Handy'],['Brille','die Brille']].map(([k,n])=>`<div>${ico(k)}<span>${n}</span></div>`).join('')}</div>`,
+ numgrid:()=>{const w=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','<em>sech</em>zehn','<em>sieb</em>zehn','achtzehn','neunzehn','zwanzig'];const t=[[30,'drei<em>ß</em>ig'],[40,'vierzig'],[50,'fünfzig'],[60,'<em>sech</em>zig'],[70,'<em>sieb</em>zig'],[80,'achtzig'],[90,'neunzig'],[100,'hundert']];return `<div class="ng">${w.map((x,i)=>`<div><b>${i}</b><span>${x}</span></div>`).join('')}${t.map(([n,x])=>`<div class="tn"><b>${n}</b><span>${x}</span></div>`).join('')}</div>`},
+ digital:()=>`<div class="dg">${[['8:05','acht Uhr fünf'],['13:30','dreizehn Uhr dreißig'],['17:15','siebzehn Uhr fünfzehn'],['20:45','zwanzig Uhr fünfundvierzig']].map(([d,w])=>`<div><b>${d}</b><span>${w}</span></div>`).join('')}</div>`,
+ clockRow:()=>`<div class="cr">${[[8,5,'fünf nach acht'],[8,15,'Viertel nach acht'],[8,20,'zwanzig nach acht'],[8,25,'fünf vor halb neun'],[8,30,'halb neun'],[8,35,'fünf nach halb neun'],[8,45,'Viertel vor neun'],[8,50,'zehn vor neun']].map(([h,m,w])=>`<figure>${clock(h,m)}<figcaption><b>${h}:${String(m).padStart(2,'0')}</b>${w}</figcaption></figure>`).join('')}</div>`,
+ preps:()=>`<div class="scroll"><table class="t eq4"><thead><tr><th>For</th><th>Use</th><th>Example</th></tr></thead><tbody>${[['clock time','um','um acht Uhr'],['day','am','am Dienstag'],['time of day','am','am Nachmittag'],['night','in der','in der Nacht'],['weekend','am','am Wochenende'],['month, season','im','im Dezember, im Sommer'],['span','von … bis','von Montag bis Freitag']].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`,
+ introTable:()=>`<div class="scroll"><table class="t eq4"><thead><tr><th>du</th><th>Sie</th><th>Answer</th></tr></thead><tbody>${[['Wie heißt du?','Wie heißen Sie?','Ich heiße Luca. / Mein Name ist Luca Zorzi.'],['Woher kommst du?','Woher kommen Sie?','Ich komme aus Frankreich.'],['Wo wohnst du?','Wo wohnen Sie?','Ich wohne in Berlin.'],['Wie alt bist du?','Wie alt sind Sie?','Ich bin zwanzig Jahre alt.'],['Was machst du beruflich?','Was machen Sie beruflich?','Ich bin Student. Ich studiere BWL.'],['Welche Sprachen sprichst du?','Welche Sprachen sprechen Sie?','Französisch, Englisch und ein bisschen Deutsch.'],['Hast du Geschwister?','Haben Sie Geschwister?','Ja, ich habe einen Bruder. / Nein, ich habe keine Geschwister.'],['Wie ist deine Handynummer?','Wie ist Ihre Handynummer?','Meine Nummer ist 0151 …'],['Wie geht’s?','Wie geht es Ihnen?','Gut, danke. Und dir? / Und Ihnen?']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><p class="vcap">The answers are examples: put in your own age, city and family.</p>`,
+ countries:()=>`<div class="two"><div class="tw"><b>aus + country</b><p>aus Frankreich · aus Deutschland · aus Italien · aus England · aus Österreich</p><b>with an article</b><p>aus <em>der</em> Schweiz · aus <em>der</em> Türkei · aus <em>den</em> USA</p></div><div class="scroll"><table class="t"><thead><tr><th>Land</th><th>Nationality (m / f)</th><th>Language</th></tr></thead><tbody>${[['Frankreich','Franzose / Französin','Französisch'],['Deutschland','Deutscher / Deutsche','Deutsch'],['England','Engländer / Engländerin','Englisch'],['Italien','Italiener / Italienerin','Italienisch'],['Spanien','Spanier / Spanierin','Spanisch']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div><p class="vcap">No article: Ich bin Franzose. Ich spreche Französisch.</p>`,
+ greet:()=>`<div class="gr">${[['Guten Morgen!','until about 10','#ffd166'],['Guten Tag!','during the day','#fff1c1'],['Guten Abend!','from about 18','#e2725b'],['Gute Nacht!','going to bed','#1d2a5c']].map(([g,w,c])=>`<div><i style="background:${c}"></i><b>${g}</b><small>${w}</small></div>`).join('')}</div><div class="chips"><span><b>Hallo!</b> hi</span><span><b>Tschüss!</b> bye, informal</span><span><b>Auf Wiedersehen!</b> goodbye, formal</span><span><b>Bis bald!</b> see you soon</span><span><b>Freut mich!</b> nice to meet you</span></div>`,
+ introModel:()=>{const t='Hallo! Ich heiße Luca, mein Nachname ist Zorzi. Ich komme aus Frankreich und wohne jetzt in Berlin. Ich bin Student und studiere BWL an der ESCP. Ich spreche Französisch, Englisch und ein bisschen Deutsch. In meiner Freizeit höre ich gern Musik und mache Sport. Ich organisiere auch Musik-Events.';return `<blockquote class="mod">${t}</blockquote>${sayBtn(t,'Listen')}<p class="vcap">BWL (Betriebswirtschaftslehre) = business studies. Change the city if you live somewhere else.</p>`},
+ gern:()=>`<div class="steps">${[['gern','Ich spiele gern Tennis.',1],['lieber','Ich spiele lieber Fußball.',2],['am liebsten','Am liebsten spiele ich Basketball.',3]].map(([w,s,h])=>`<div class="st"><i style="height:${h*24}px;opacity:${.45+h*.18}"></i><b>${w}</b><span>${s}</span></div>`).join('')}</div>`,
+ hobverbs:()=>`<div class="scroll"><table class="t eq4"><thead><tr><th>spielen</th><th>machen</th><th>gehen</th><th>other verbs</th></tr></thead><tbody><tr><td>Fußball, Tennis, Basketball</td><td>Sport, Yoga</td><td>schwimmen, joggen, tanzen</td><td>Musik hören</td></tr><tr><td>Gitarre, Klavier</td><td>Musik, Fotos</td><td>ins Kino, ins Konzert</td><td>Freunde treffen</td></tr><tr><td>Karten, Computerspiele</td><td>–</td><td>in die Disco, essen</td><td>lesen, kochen, Rad fahren</td></tr></tbody></table></div>`,
+ freq:()=>`<div>${[['immer','always',100],['oft','often',75],['manchmal','sometimes',50],['selten','rarely',22],['nie','never',2]].map(([d,e,p])=>`<div class="fqr"><span><b>${d}</b> <small>${e}</small></span><span class="tr"><i style="width:${p}%"></i></span></div>`).join('')}</div><div class="chips"><span>jeden Tag</span><span>einmal pro Woche</span><span>zweimal pro Woche</span><span>am Wochenende</span></div>`,
+ konnen:()=>`<div class="scroll"><table class="t eq4"><thead><tr>${PNS.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody><tr>${['kann','kannst','kann','können','könnt','können'].map((f,i)=>`<td${i===0||i===2?' class="chg"':''}>${f}</td>`).join('')}</tr></tbody></table></div><div class="posrow"><span>Ich<small>position 1</small></span><span class="p2">kann<small>verb</small></span><span>gut<small>middle</small></span><span class="pe">tanzen.<small>end</small></span></div>`,
+ hobbyModel:()=>{const t='In meiner Freizeit mache ich viel Sport. Ich spiele gern Fußball und ich gehe oft joggen. Ich höre auch sehr gern Musik. Am liebsten gehe ich am Wochenende ins Konzert. Ich koche nicht gern, aber ich esse gern!';return `<blockquote class="mod">${t}</blockquote>${sayBtn(t,'Listen')}<div class="chips"><span><b>Ich auch!</b> me too</span><span><b>Ich nicht.</b> not me</span><span><b>Wirklich?</b> really?</span><span><b>Das finde ich toll.</b> I think that’s great</span><span><b>Das finde ich langweilig.</b> boring</span></div>`},
+ sepList:()=>`<div class="og sep">${[['auf·stehen','Ich stehe um halb acht auf.'],['ein·kaufen','Am Samstag kaufe ich ein.'],['fern·sehen','Am Abend sehe ich fern.'],['an·rufen','Ich rufe meine Mutter an.'],['aus·gehen','Am Freitag gehe ich aus.'],['an·fangen','Der Test fängt um 17:15 an.']].map(([v,s])=>`<div><b>${v}</b><span>${s.replace(/ (auf|ein|fern|an|aus)\.$/,' <mark>$1</mark>.')}</span></div>`).join('')}</div><p class="vcap">Not separable: frühstücken, besuchen, bezahlen. Ich frühstücke um acht.</p>`,
+ day:()=>`<ol class="sched">${[['7:30','aufstehen','Ich stehe um halb acht auf.'],['8:00','duschen, frühstücken','Dann dusche ich und frühstücke.'],['8:30','zur Uni fahren','Um halb neun fahre ich zur Uni.'],['9–12','Unterricht haben','Von neun bis zwölf habe ich Unterricht.'],['13:00','zu Mittag essen','Um eins esse ich zu Mittag.'],['14–17','lernen','Am Nachmittag lerne ich in der Bibliothek.'],['19:00','kochen, Freunde treffen','Am Abend koche ich oder ich treffe Freunde.'],['23:00','ins Bett gehen','Um elf gehe ich ins Bett.']].map(([t,v,s])=>`<li><b>${t}</b><div><span>${v}</span><small>${s}</small></div></li>`).join('')}</ol>`,
+ weekModel:()=>{const a='Ich stehe um halb acht auf. Dann dusche ich und frühstücke. Um halb neun fahre ich zur Uni. Von neun bis zwölf habe ich Unterricht. Um eins esse ich zu Mittag. Am Nachmittag lerne ich in der Bibliothek. Am Abend koche ich oder ich treffe Freunde. Um elf gehe ich ins Bett.',b='Donnerstags habe ich von sieben bis halb neun Deutschkurs. Am Dienstag und am Freitag spiele ich Fußball. Mittwochs arbeite ich am Nachmittag. Am Freitagabend gehe ich aus. Am Wochenende schlafe ich lange und am Samstag kaufe ich ein.';return `<h4>Mein Tag</h4><blockquote class="mod">${a}</blockquote>${sayBtn(a,'Listen')}<h4>Meine Woche</h4><blockquote class="mod">${b}</blockquote>${sayBtn(b,'Listen')}`},
+ plans:()=>dlgHTML([['v','Hast du am Samstag Zeit?'],['k','Ja, gern! / Nein, leider nicht. Am Samstag arbeite ich.'],['v','Wann hast du Zeit?'],['k','Am Sonntagnachmittag.'],['v','Gehen wir am Freitag ins Kino?'],['k','Gute Idee! Um wie viel Uhr?'],['v','Um acht.']]),
+ foodgrid:()=>{const F=[['der','Apfel','Äpfel'],['die','Banane','Bananen'],['die','Tomate','Tomaten'],['die','Kartoffel','Kartoffeln'],['die','Gurke','Gurken'],['der','Salat','Salate'],['das','Brot','Brote'],['das','Brötchen','Brötchen'],['die','Butter',''],['der','Käse',''],['die','Milch',''],['der','Joghurt','Joghurts'],['das','Ei','Eier'],['das','Fleisch',''],['der','Fisch','Fische'],['die','Wurst','Würste'],['der','Reis',''],['der','Zucker',''],['das','Salz',''],['die','Marmelade','Marmeladen'],['das','Wasser',''],['der','Saft','Säfte'],['der','Kaffee',''],['der','Tee',''],['das','Bier',''],['der','Wein','Weine'],['der','Kuchen','Kuchen']];const tag=TTS?'button':'div';return `<div class="fg">${F.map(([a,n,p])=>`<${tag} class="ft"${TTS?` data-act="say" data-say="${a} ${n}"`:''}>${ico(n)}<b>${a} ${n}</b>${p?`<small>(${p})</small>`:'<small>&nbsp;</small>'}</${tag}>`).join('')}</div>`},
+ units:()=>`<div class="scroll"><table class="t un eq4"><thead><tr><th></th><th>Unit</th><th>Example</th></tr></thead><tbody>${[['Käse','das Gramm','200 Gramm Käse'],['Apfel','das Kilo','ein Kilo Äpfel · zwei Kilo Äpfel'],['Tomate','das Pfund (500 g)','ein Pfund Tomaten'],['Milch','der Liter','ein Liter Milch'],['Wasser','die Flasche','eine Flasche Wasser · zwei Flaschen'],['Reis','die Packung','eine Packung Reis · drei Packungen'],['Kuchen','das Stück','ein Stück Kuchen'],['Joghurt','der Becher','ein Becher Joghurt']].map(([k,u,e])=>`<tr><td>${ico(k)}</td><td>${u}</td><td>${e}</td></tr>`).join('')}</tbody></table></div>`,
+ places:()=>`<div class="og">${[['Brot','die Bäckerei','Brot, Brötchen, Kuchen'],['Wurst','die Metzgerei','Fleisch, Wurst'],['Tomate','der Markt','Obst, Gemüse, Käse'],['Milch','der Supermarkt','fast alles']].map(([k,n,d])=>`<div>${ico(k)}<b>${n}</b><small>${d}</small></div>`).join('')}</div><p class="vcap">Your shopping list is der Einkaufszettel. Am Samstag gehe ich auf den Markt.</p>`,
+ cafe:()=>`<div class="shopv"><div class="og">${[['Tee','der Tee'],['Kuchen','der Kuchen'],['Brötchen','das Brötchen'],['Marmelade','die Marmelade']].map(([k,n])=>`<div>${ico(k)}<span>${n}</span></div>`).join('')}</div><div>${dlgHTML([['v','Guten Tag! Was möchten Sie?'],['k','Ich hätte gern einen Tee und ein Stück Apfelkuchen, bitte.'],['v','Tut mir leid, wir haben keinen Apfelkuchen mehr. Möchten Sie einen Käsekuchen?'],['k','Nein danke, ich mag keinen Käsekuchen. Dann nehme ich ein Brötchen mit Marmelade.'],['v','Gern. Sonst noch etwas?'],['k','Nein, danke. Was macht das?'],['v','Das macht sechs Euro zwanzig.']])}</div></div>`,
+ letter:()=>`<div class="letter"><p class="lg">Hallo Sophie,<small>greeting: Hallo … / Liebe … (du) · Sehr geehrte Frau … (Sie)</small></p><p class="lb">Point 1 · who you are</p><p class="lb">Point 2 · hobbies with gern / nicht gern</p><p class="lb">Point 3 · two days, with um … / von … bis</p><p class="lb">Point 4 · a question back: Und du? Was machst du gern?</p><p class="lg">Viele Grüße<br>Luca</p></div><div class="chips"><span>verb second</span><span>prefix at the end</span><span>einen / keinen</span><span>nicht vs. kein</span><span>capital nouns</span></div>`,
+ writeModel:()=>`<blockquote class="mod" style="white-space:pre-wrap">${esc(W[0].model)}</blockquote>${sayBtn(W[0].model,'Listen')}`,
+ trapcards:()=>`<div class="tc">${TRAPLIST.map(([t,w,r])=>`<div><small>${t}</small><s>${w}</s><b>${r}</b></div>`).join('')}</div>`,
+ dayof:()=>`<ol class="sched">${[['17:15','Thursday 3 December','The test starts at 17:15, not at the usual 19:00. Be in the room early.'],['60 min','Four parts','Grammatik, Wortschatz, Lesen, Schreiben. A good split: 20 + 10 + 15 + 15 minutes.'],['Room','Learning agreements','Extra time only applies in the room the Language Centre assigned you. In Yannick’s room the standard rules apply.'],['40 %','Weight','The semester tests and the speaking test together count for 40 % of the module grade.'],['Missed?','No resit','Continuous-assessment tests are not repeated; a medical certificate only neutralises the weight.']].map(([t,h,s])=>`<li><b>${t}</b><div><span>${h}</span><small>${s}</small></div></li>`).join('')}</ol>`
+});
+
+/* ---------- lessons ---------- */
+const LESSONS=[
+ {id:'konj',t:'konj',n:'Konjugation',steps:[
+  {h:'One set of endings for almost every verb',b:'Take the infinitive, drop <b>-en</b> and add the ending for the person: <b>-e, -st, -t, -en, -t, -en</b>.',v:'endings',ex:[['Ich kaufe Brot.','I buy bread.'],['Du wohnst in Berlin.','You live in Berlin.'],['Er kauft Käse.','He buys cheese.'],['Wir spielen Tennis.','We play tennis.']]},
+  {h:'Two small spelling rules',b:'If the stem ends in <b>-t</b> or <b>-d</b>, add an extra <b>-e-</b> so you can say it. If it ends in <b>-s, -ß</b> or <b>-z</b>, the du-form only adds <b>-t</b>.',v:'tweaks',ex:[['Du arbeitest viel.','You work a lot.'],['Das kostet drei Euro.','That costs three euros.'],['Wie heißt du?','What’s your name?'],['Du tanzt gut.','You dance well.']]},
+  {h:'Stem-changing verbs',b:'Some verbs change their vowel, but <b>only in the du and er/sie/es forms</b>. ich, wir, ihr and sie/Sie stay regular: ich fahre, ihr fahrt, never „ich fähre“.',v:'stem',ex:[['Du fährst nach Hamburg.','You drive to Hamburg.'],['Er liest ein Buch.','He reads a book.'],['Sie isst gern Pizza.','She likes eating pizza.'],['Was nimmst du?','What will you have?']],x:'More from the handouts: schlafen (schläft), laufen (läuft), sprechen (spricht), nehmen (nimmt), treffen (trifft), helfen (hilft), sehen (sieht).'},
+  {h:'The must-know verbs',b:'Yannick’s final checklist names <b>sein, haben, mögen</b> and <b>wissen</b>. mögen, wissen, möchten and können have <b>no ending</b> in ich and er/sie/es.',v:'irreg',ex:[['Ich bin Student.','I am a student.'],['Hast du heute Zeit?','Do you have time today?'],['Er mag keinen Fisch.','He doesn’t like fish.'],['Weißt du, wann der Test beginnt?','Do you know when the test starts?']],x:'wissen is for facts, kennen for people and places: Ich kenne Anna. Ich weiß, wo sie wohnt. Also from the handouts: tun (ich tue, du tust, er tut).'},
+  {h:'Verbs in two parts',b:'Separable verbs split: the main part sits in position 2 and the prefix goes to the <b>end</b>. Modal verbs like können work the same way: the infinitive goes to the end.',v:'sepv',ex:[['Ich stehe um sieben Uhr auf.','I get up at seven.'],['Der Test fängt um 17:15 Uhr an.','The test starts at 17:15.'],['Ich kann gut kochen.','I can cook well.']]}
+ ],tr:['Er ___ gern Bücher. (lesen)','___ du, wann der Test beginnt? (wissen)','Which form is wrong?']},
+ {id:'pron',t:'pron',n:'Personalpronomen',steps:[
+  {h:'The personal pronouns',b:'The pronoun decides the verb ending. The Akkusativ column is for the object: Ich kaufe <b>ihn</b>.',v:'pronTable',ex:[['Ich komme aus Frankreich.','I come from France.'],['Wir lernen Deutsch.','We are learning German.'],['Ihr seid sehr nett.','You (all) are very nice.']]},
+  {h:'du or Sie?',b:'<b>du</b> for friends, family, classmates and children. <b>Sie</b> for teachers, shop staff, strangers and anyone you call Herr or Frau. Yannick’s checklist calls this out: expect to switch questions between the two.',v:'duSie'},
+  {h:'sie, sie or Sie?',b:'Three words look alike. The verb and the capital letter tell them apart. Formal Sie always has a capital S and takes the -en form, like “they”.',v:'sieSie',ex:[['Heute ist sie im Kurs.','Today she is in class.'],['Heute sind sie im Kurs.','Today they are in class.'],['Sind Sie heute im Kurs?','Are you in class today? (formal)']],x:'The formal possessive is Ihr / Ihre with a capital I: Wie ist Ihre Nummer?'},
+  {h:'“It” is er, sie or es',b:'A pronoun follows the noun’s grammatical gender, even for things. Only er changes in the Akkusativ: ihn.',v:'pronMap',ex:[['Der Kaffee ist kalt. Er ist kalt.','The coffee is cold. It is cold.'],['Kaufst du den Käse? Ja, ich kaufe ihn.','Are you buying the cheese? Yes, I’m buying it.']]}
+ ],tr:['Make it formal (Sie): Wie heißt du?','„sie sind“ (small s) means:','Ich kaufe den Käse. → Ich kaufe ___.']},
+ {id:'art',t:'art',n:'Artikel & Genus',steps:[
+  {h:'Every noun has a gender',b:'der (masculine), die (feminine) or das (neuter). Learn each noun <b>with</b> its article: the article decides the endings in every other topic.',v:'genders'},
+  {h:'Clues to the gender',b:'Rules of thumb, with exceptions. Yannick’s checklist says “Artikel und Genus”, so expect der/die/das questions.',v:'clues'},
+  {h:'ein, eine, kein',b:'The indefinite article follows the gender too. kein is the negative and works exactly like ein. In the Akkusativ only the masculine changes.',v:'articles',ex:[['Das ist ein Apfel. Ich kaufe einen Apfel.','That’s an apple. I buy an apple.'],['Das ist eine Banane. Ich kaufe eine Banane.','That’s a banana. I buy a banana.'],['Das ist kein Brot.','That’s not bread.']]},
+  {h:'When there is no article',b:'No article for jobs and nationalities after sein, for things you can’t count, and for food and drink in general.',ex:[['Ich bin Student.','I am a student.'],['Ich habe Zeit.','I have time.'],['Ich trinke gern Kaffee.','I like drinking coffee.'],['Sie ist Französin.','She is French.']]},
+  {h:'Plurals: five patterns',b:'The plural article is always <b>die</b>. Yannick’s plural chart sorts nouns into five patterns. Some have no plural: das Obst, das Gemüse, die Milch, die Musik.',v:'plurals'}
+ ],tr:['Kaffee','Wohnung','das Buch → die ___','Ich habe ___ Zeit.']},
+ {id:'neg',t:'neg',n:'Negation',steps:[
+  {h:'nicht or kein?',b:'One question decides it. Is the thing you negate a noun with ein or with no article? Then <b>kein</b>, with the ending ein would have. Everything else takes <b>nicht</b>.',v:'nk'},
+  {h:'The rule in action',v:'negTable'},
+  {h:'Where nicht goes',b:'To negate the whole sentence, nicht goes at the end. It goes right before an adjective, gern, a place or a separable prefix.',ex:[['Ich arbeite heute nicht.','I’m not working today.'],['Das ist nicht billig.','That isn’t cheap.'],['Ich wohne nicht in Paris.','I don’t live in Paris.'],['Ich kaufe heute nicht ein.','I’m not shopping today.']]},
+  {h:'Ja, nein, doch',b:'To say yes to a negative question, use <b>doch</b>. Nein agrees with the negative.',v:'doch'},
+  {h:'More negative words',b:'From the Grammatik aktiv chapter on negation:',v:'negPairs',ex:[['Ich habe keinen Hunger mehr.','I’m not hungry any more.'],['Ich war noch nie in Wien.','I’ve never been to Vienna.']]}
+ ],tr:['Wir trinken ___ Kaffee.','Hast du keinen Hunger? – ___, ich habe Hunger!','Make it negative: Ich kaufe heute ein.']},
+ {id:'akk',t:'akk',n:'Akkusativ',steps:[
+  {h:'The Akkusativ marks the object',b:'The subject does the action (Nominativ). The thing or person it acts on is the direct object (Akkusativ). Find it by asking <b>Wen?</b> or <b>Was?</b>',v:'akk'},
+  {h:'Only the masculine shows it',b:'der → den, ein → einen, kein → keinen, mein → meinen. Feminine, neuter and plural look exactly like the Nominativ.',v:'akkFood',ex:[['Ich kaufe einen Apfel, eine Banane und ein Brot.','I buy an apple, a banana and a loaf of bread.'],['Mein Bruder hat einen Hund.','My brother has a dog.'],['Wir brauchen keinen Zucker.','We don’t need sugar.']]},
+  {h:'es gibt yes, sein no',b:'es gibt (there is, there are) always takes the Akkusativ. sein and heißen never do.',ex:[['Es gibt einen Supermarkt in der Nähe.','There is a supermarket nearby.'],['Es gibt keinen Käse mehr.','There’s no cheese left.'],['Das ist ein Apfel.','That is an apple.'],['Er ist der Lehrer.','He is the teacher.']]},
+  {h:'wer, wen, was',b:'The article, not the word order, shows who does what: Den Kaffee trinkt der Mann means the same as Der Mann trinkt den Kaffee.',ex:[['Wer kauft den Kaffee?','Who is buying the coffee? (subject)'],['Wen besuchst du?','Whom are you visiting? (person, object)'],['Was kaufst du?','What are you buying? (thing)']]},
+  {h:'Desk vocabulary from Lektion 6',b:'The Momente handout practises the Akkusativ with office things. Notice the genders.',v:'office',ex:[['Ich habe einen Laptop, ein Handy und eine Brille, aber keinen Kalender.','I have a laptop, a phone and glasses, but no calendar.']]}
+ ],tr:['Ich kaufe ___ Apfel. (ein)','Das ist ___ Kalender. (ein)','___ besuchst du am Sonntag? – Meine Oma.']},
+ {id:'num',t:'num',n:'Zahlen & Uhrzeit',steps:[
+  {h:'0 to 20 and the tens',b:'Three spelling traps, in red: sech-, sieb- and the ß in dreißig.',v:'numgrid'},
+  {h:'21 to 99: the unit comes first',b:'Say the unit, then und, then the tens, all in one word. Big numbers are one word too.',v:'nums',ex:[['einundzwanzig','21'],['siebenundfünfzig','57'],['hundertfünfundvierzig','145'],['zweitausendsechsundzwanzig','2026']]},
+  {h:'Prices',b:'German writes a comma before the cents. Say the euros, then the cents, without und.',ex:[['Das kostet drei Euro fünfzig.','3,50 €'],['Das macht zwölf Euro neunundneunzig.','12,99 €'],['Das kostet achtzig Cent.','0,80 €'],['Was kostet das?','How much is it?']]},
+  {h:'Official time',b:'Timetables, appointments and announcements use the 24-hour clock: hour, Uhr, minutes.',v:'digital'},
+  {h:'Everyday time',b:'In speech Germans use 1 to 12 with nach, vor and halb. <b>halb</b> always points to the <b>next</b> hour.',v:'clockBig'},
+  {h:'Read the clocks',b:'One hour, eight ways. Cover the words and say each one yourself.',v:'clockRow'},
+  {h:'um, von … bis, Uhr or Stunde',b:'um for a moment, von … bis for a span. Uhr is the clock time, Stunde a duration. kurz vor and kurz nach for a few minutes either side.',ex:[['Der Test beginnt um Viertel nach fünf.','The test starts at 5:15.'],['Von neun bis zwölf habe ich Unterricht.','I have class from 9 to 12.'],['Ich lerne drei Stunden.','I study for three hours.'],['Es ist kurz vor sieben.','It’s just before seven.']],x:'Es ist eins, but Es ist ein Uhr.'}
+ ],tr:['17 → ___','Es ist ___.','7:30, informally → ___']},
+ {id:'days',t:'days',n:'Tage & Tageszeiten',steps:[
+  {h:'The week',b:'All days are masculine: der Montag. Your test is on Donnerstag.',v:'week',ex:[['Am Donnerstag habe ich den Test.','On Thursday I have the test.'],['Am Wochenende schlafe ich lange.','At the weekend I sleep in.']]},
+  {h:'Times of day',b:'Also masculine and with am, except die Nacht → in der Nacht. Your test at 17:15 is am Nachmittag.',v:'timeline'},
+  {h:'Once or every time',b:'am Montag is one Monday; montags is every Monday, written small. A day and a time of day make one word.',ex:[['Am Montag habe ich frei.','This Monday I’m free.'],['Montags habe ich Deutschkurs.','I have German on Mondays.'],['Am Freitagabend gehe ich aus.','On Friday evening I go out.'],['Morgen früh lerne ich.','Tomorrow morning I study.']],x:'heute Abend · morgen früh · übermorgen · gestern · jeden Tag'},
+  {h:'Which preposition?',v:'preps'}
+ ],tr:['___ Nacht','am Montag → every Monday: ___','“Tomorrow morning” is:']},
+ {id:'intro',t:'intro',n:'Sich vorstellen',steps:[
+  {h:'The questions you must know',b:'Be ready to ask and answer them in both forms. The answers stay the same; only the question changes.',v:'introTable'},
+  {h:'Question words',v:'qw'},
+  {h:'Countries, nationalities, languages',b:'Most countries need no article. Nationalities take no article either.',v:'countries'},
+  {h:'Hello and goodbye',v:'greet'},
+  {h:'Your introduction',b:'Learn it, then make it yours.',v:'introModel'}
+ ],tr:['___ kommst du? – Aus Frankreich.','Write the question (du). Answer: Ich heiße Luca.','Ich komme aus ___ Schweiz.']},
+ {id:'hobby',t:'hobby',n:'Hobbys',steps:[
+  {h:'gern, lieber, am liebsten',b:'gern after the verb says you enjoy it. lieber means you prefer it, am liebsten that you like it most. After am liebsten the verb is still second.',v:'gern',ex:[['Ich koche nicht gern.','I don’t like cooking.'],['Ich mag Jazz.','I like jazz. (mögen + noun)']]},
+  {h:'spielen, machen, gehen',b:'Each activity has its own verb.',v:'hobverbs'},
+  {h:'How often?',v:'freq',ex:[['Ich gehe oft joggen.','I often go jogging.'],['Ich spiele einmal pro Woche Tennis.','I play tennis once a week.']]},
+  {h:'können: what you can do',b:'können is in position 2 and the infinitive goes to the end. In a yes/no question it comes first.',v:'konnen',ex:[['Kannst du schwimmen?','Can you swim?'],['Er kann nicht kochen.','He can’t cook.']]},
+  {h:'Model answer and reactions',v:'hobbyModel'}
+ ],tr:['Ich ___ gern Fußball.','You prefer football: Ich spiele ___ Fußball.','Build the sentence.']},
+ {id:'week',t:'week',n:'Mein Tag, meine Woche',steps:[
+  {h:'The verb is always second',b:'The rule that earns the most marks: when a sentence starts with a time phrase, the verb stays in position 2 and the subject moves behind it.',v:'bracket'},
+  {h:'Separable verbs',b:'The prefix goes to the very end of the sentence.',v:'sepList'},
+  {h:'A day, hour by hour',v:'day'},
+  {h:'Model day and model week',v:'weekModel'},
+  {h:'Making plans',v:'plans'}
+ ],tr:['Start with the time phrase.','Am Abend koche ich und ___.','Which verb is NOT separable?']},
+ {id:'shop',t:'shop',n:'Einkaufen',steps:[
+  {h:'Food words',b:TTS?'Tap a picture to hear the word with its article. Plurals are in brackets.':'Each word with its article. Plurals are in brackets.',v:'foodgrid'},
+  {h:'Quantities',b:'Gramm, Kilo, Pfund and Liter stay singular after a number, and there is no von. Feminine units take a plural.',v:'units'},
+  {h:'Where to shop',v:'places'},
+  {h:'At the market',b:'The dialogue tests three things at once: food nouns with their article, the Akkusativ (Ich nehme einen Salat) and prices.',v:'shop'},
+  {h:'In the café',b:'From the Nusskuchen dialogue: order with möchte or nehme plus the Akkusativ, and react when something has run out.',v:'cafe'}
+ ],tr:['Seller: „Was darf es sein?“ You:','Which is correct?','Tut mir leid, wir haben ___ Apfelkuchen mehr.']},
+ {id:'lese',t:'lesen',n:'Lesen & Schreiben',steps:[
+  {h:'Lesen: reading for points',v:'lesen'},
+  {h:'Schreiben: the shape of a good text',b:'Teil 4 asks for about 60–80 words, usually to a classmate. Cover every point in the task, then check the five traps.',v:'letter'},
+  {h:'A model text',b:'This answers the e-mail from Sophie in the Lesen texts.',v:'writeModel'}
+ ]},
+ {id:'traps',n:'Exam traps & the day',steps:[
+  {h:'The 16 traps',b:'Each card shows the wrong version in red and the right one in blue. Read them tonight and again before 17:15.',v:'trapcards'},
+  {h:'On the day',v:'dayof'}
+ ]}
+];
+const exHTML=ex=>ex&&ex.length?`<ul class="exs">${ex.map(([de,en])=>`<li class="${TTS?'':'np'}">${TTS?`<button class="spb" data-act="say" data-say="${esc(de)}" aria-label="Hear it">${SPK}</button>`:''}<span><b>${esc(de)}</b><small>${esc(en)}</small></span></li>`).join('')}</ul>`:'';
+
+/* ---------- writing tasks and trap scanner ---------- */
+const BB='(?:(?<=\\p{L})(?!\\p{L})|(?<!\\p{L})(?=\\p{L}))';
+const rx=(s,f='gu')=>new RegExp(s.replace(/\\b/g,BB),f);
+const cnt=(t,re)=>{re.lastIndex=0;return (t.match(re)||[]).length};
+const DAYS=rx('\\b(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)(s|abend|morgen|nachmittag)?\\b|\\bWochenende\\b','giu');
+const TIMES=rx('\\bum\\s+(halb\\s+|Viertel\\s+(nach|vor)\\s+)?(\\d{1,2}([:.]\\d{2})?|ein|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\\b|\\bvon\\s+\\S+(\\s+Uhr)?\\s+bis\\b','giu');
+const QTY=rx('\\b(Kilo|Gramm|Liter|Pfund|Flaschen?|Packung(en)?|Stück|Dosen?|Becher)\\b','gu');
+const SEPEND=rx('\\b(auf|ein|fern|an|aus|mit)[.!?]','gu');
+const DU=rx('\\b(du|dich|dir|dein|deine|deinen|deiner)\\b','iu');
+const TP='(Am\\s+\\S+|Um\\s+[^,.!?\\n]{1,30}?\\s+Uhr|Um\\s+(?:halb\\s+|Viertel\\s+(?:nach|vor)\\s+)?\\S+|Von\\s+[^,.!?\\n]+?\\s+bis\\s+\\S+(?:\\s+Uhr)?|Dann|Danach|Zuerst|Heute(?:\\s+(?:Abend|Morgen|Nachmittag))?|Morgen(?:\\s+früh)?|Jetzt|(?:Mon|Diens|Mittwoch|Donners|Frei|Sams|Sonn)(?:tag)?s|Morgens|Vormittags|Mittags|Nachmittags|Abends|Nachts|In meiner Freizeit)';
+const V2BAD=new RegExp('^'+TP+'\\s*,?\\s+(ich|du|er|sie|es|wir|ihr)\\s+\\p{L}+','u');
+const V2OK=new RegExp('^'+TP+'\\s+\\p{L}+\\s+(ich|du|er|sie|es|wir|ihr)(?!\\p{L})','u');
+const sents=t=>t.split(/[.!?\n]+/).map(s=>s.trim().replace(/^(und|aber|oder)\s+/i,'')).filter(Boolean);
+const MASC='Apfel|Salat|Kuchen|Käse|Saft|Orangensaft|Joghurt|Stift|Laptop|Kaffee|Tee|Wein|Fisch|Reis|Zucker|Kalender|Schlüssel|Supermarkt|Computer|Hunger|Durst|Schinken|Hund|Bruder|Freund|Film|Kurs|Deutschkurs|Markt|Termin|Bildschirm|Drucker|Tisch|Stuhl|Rock|Schirm|Sohn|Lehrer|Bus|Zug|Nusskuchen|Apfelkuchen|Käsekuchen|Pullover|Mantel|Brief|Job';
+const VT='kaufe|kaufst|kauft|kaufen|nehme|nimmst|nimmt|nehmen|möchte|möchtest|möchten|habe|hast|hat|haben|habt|brauche|brauchst|braucht|brauchen|esse|isst|esst|essen|trinke|trinkst|trinkt|trinken|suche|suchst|sucht|sehe|siehst|sieht|besuche|besuchst|besucht|treffe|triffst|trifft|mag|magst|mögen|gibt|koche|kochst|kocht|bestelle';
+const DUF={esst:'isst',liesst:'liest',lesst:'liest',lest:'liest',heißst:'heißt',nehmst:'nimmst',sprechst:'sprichst',gebst:'gibst',sehst:'siehst',fahrst:'fährst',schlafst:'schläfst',laufst:'läufst',treffst:'triffst',wisst:'weißt',weiß:'weißt',mögst:'magst',seid:'bist',habt:'hast',hat:'hast',ist:'bist',möchte:'möchtest',kann:'kannst',mag:'magst'};
+const ERF={magt:'mag',möchtet:'möchte',weißt:'weiß',wisst:'weiß',fahrt:'fährt',lest:'liest',lesst:'liest',esst:'isst',nehmt:'nimmt',sprecht:'spricht',gebt:'gibt',seht:'sieht',schlaft:'schläft',lauft:'läuft',trefft:'trifft',habt:'hat',seid:'ist',bist:'ist',hast:'hat'};
+const ICHF={fähre:'fahre',schläfe:'schlafe',läufe:'laufe',liese:'lese',siehe:'sehe',gibe:'gebe',nimme:'nehme',triffe:'treffe',isse:'esse',weiße:'weiß',mage:'mag',bist:'bin',ist:'bin',hat:'habe',hast:'habe',weißt:'weiß',magst:'mag',kannst:'kann',möchtest:'möchte'};
+const NOUNS='brot|brötchen|kaffee|tee|apfel|äpfel|banane|bananen|käse|milch|wasser|saft|kuchen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|abend|nachmittag|vormittag|nacht|kino|konzert|uni|supermarkt|markt|bäckerei|bruder|schwester|mutter|vater|freund|freundin|deutschkurs|kurs|unterricht|hobby|musik|bett|bibliothek|mensa|woche|stunde|stunden|zeit|tomaten|kilo|flasche|liter|packung|wein|bier|fisch|fleisch|reis|wurst|ei|eier|auto|handy|laptop|zimmer|wohnung';
+const TRAPS=[
+ [rx('\\b(du|Du)\\s+('+Object.keys(DUF).join('|')+')\\b'),m=>`du ${m[2]} → du ${DUF[m[2]]}`],
+ [rx('\\b(er|sie|es|Er|Sie|Es)\\s+('+Object.keys(ERF).join('|')+')\\b'),m=>`check the verb: ${m[1].toLowerCase()} ${ERF[m[2]]} (one person)`],
+ [rx('\\b(ich|Ich)\\s+('+Object.keys(ICHF).join('|')+')\\b'),m=>`ich ${ICHF[m[2]]}`],
+ [rx('\\b('+VT+')\\s+(ein|kein|mein|dein)\\s+('+MASC+')\\b'),m=>`masculine object → ${m[2]}en ${m[3]}`],
+ [rx('\\b(habe|hast|hat|haben|habt)\\s+nicht\\s+(Zeit|Hunger|Geld|Lust|Durst|Geschwister)\\b'),m=>`no article → kein: ${m[1]} ${m[2]==='Hunger'||m[2]==='Durst'?'keinen':'keine'} ${m[2]}`],
+ [rx('\\b(ist|bin|bist|sind|seid)\\s+(einen|keinen|meinen|deinen)\\b'),'no Akkusativ after sein: ein / kein / mein'],
+ [rx('\\b(bin|bist|ist|sind)\\s+(ein|eine)\\s+(Student|Studentin|Lehrer|Lehrerin|Franzose|Französin)\\b'),'no article with jobs and nationalities'],
+ [rx('\\b(ich|du|er|sie|es|wir|ihr|Ich|Du|Er|Sie|Es|Wir|Ihr)\\s+(auf|ein|fern|an|aus)(stehe|stehst|steht|stehen|kaufe|kaufst|kauft|kaufen|sehe|siehst|sieht|sehen|rufe|rufst|ruft|rufen|gehe|gehst|geht|gehen)\\b'),m=>`separable verb: ${m[3]} … ${m[2]} (prefix at the end)`],
+ [rx('\\b[Aa]m\\s+(\\d{1,2}([:.]\\d{2})?\\s*Uhr|halb\\s+\\S+|Viertel\\s+\\S+|(ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\\s+Uhr)'),'clock time → um, not am'],
+ [rx('\\b(am|im|Am|Im)\\s+(der\\s+)?Nacht\\b'),'in der Nacht'],
+ [rx('\\b(in|um|In|Um)\\s+(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Wochenende)\\b'),'day or Wochenende → am'],
+ [rx('\\b(am|Am)\\s+(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Sommer|Winter|Frühling|Herbst)\\b'),'month or season → im'],
+ [rx('\\b(sechszehn|sechszig|siebenzehn|siebenzig|dreizig)\\b','giu'),'spelling: sechzehn, sechzig, siebzehn, siebzig, dreißig'],
+ [rx('\\b(zwanzig|dreißig|dreissig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)(und)?(eins|ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)\\b','giu'),'unit first: einundzwanzig'],
+ [rx('\\b(Kilos|Liters|Gramms|Pfunds)\\b'),'units stay singular: zwei Kilo'],
+ [rx('\\b(Kilo|Gramm|Liter|Pfund|Flaschen?|Packung(en)?|Stück)\\s+von\\b','giu'),'no von after a quantity: ein Kilo Äpfel'],
+ [rx('\\b(lerne|lernst|lernt|arbeite|arbeitest|arbeitet|schlafe|schläfst|schläft)\\s+(\\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\\s+Uhr\\b'),'duration → Stunden (Uhr is clock time)'],
+ [rx('\\b(der|die|das|den|ein|eine|einen|kein|keine|keinen|mein|meine|meinen|dein|deine|am|im|zum|zur|ins)\\s+('+NOUNS+')\\b'),m=>`nouns take a capital: ${m[1]} ${m[2].charAt(0).toUpperCase()+m[2].slice(1)}`],
+ [rx('\\b(zwei|drei|vier|fünf|ein|eine)\\s+(kilo|liter|flaschen|flasche|packung|packungen|gramm|pfund|stück)\\b'),'nouns take a capital: Kilo, Liter, Flasche …'],
+ [rx('\\b(kommst|wohnst|heißt|hast|bist|sprichst|machst)\\s+Sie\\b'),'Sie takes the -en form: kommen Sie, haben Sie, sind Sie']
+];
+function traps(t){const out=[],seen=new Set();
+ for(const s of sents(t)){const m=s.match(V2BAD);if(m&&!seen.has(m[0])){seen.add(m[0]);out.push({s:m[0],m:'verb second after a time phrase: '+m[1]+' + verb + '+m[2]})}}
+ for(const [re,f] of TRAPS){re.lastIndex=0;let m;while((m=re.exec(t))){const s=m[0].trim();if(!seen.has(s)){seen.add(s);out.push({s,m:typeof f==='function'?f(m):f})}}}
+ return out.slice(0,20)}
+const W=[
+ {id:'klasse',n:'Reply to a classmate (du)',min:60,max:80,task:'Your new classmate Sophie wrote you an e-mail (see the Lesen text). Write back in 60–80 words. Use du.',pts:['who you are: name, where you’re from, where you live, what you study, your languages','hobbies with gern, nicht gern or am liebsten','two days of your week, with times','a question back to Sophie'],
+  chk:[['Name and where you’re from',t=>/heiße|Name ist/i.test(t)&&/\baus\s/.test(t)],['du-form',t=>DU.test(t)],['A hobby with gern',t=>/gern/i.test(t)],['nicht gern or am liebsten',t=>/nicht gern|am liebsten/i.test(t)],['Two days of the week',t=>cnt(t,DAYS)>=2],['At least one time (um … / von … bis)',t=>cnt(t,TIMES)>=1],['A question back',t=>/\?/.test(t)]],
+  model:`Hallo Sophie,\ndanke für deine E-Mail! Ich heiße Luca und komme aus Frankreich. Ich wohne in Berlin und studiere BWL an der ESCP. Ich spreche Französisch, Englisch und ein bisschen Deutsch. In meiner Freizeit höre ich gern Musik. Ich koche nicht gern, aber ich esse gern! Am Montag habe ich von neun bis zwölf Unterricht. Am Samstag habe ich Zeit. Gehen wir um zehn Uhr auf den Markt? Was machst du am Sonntag?\nViele Grüße\nLuca`},
+ {id:'formal',n:'Write to Frau Becker (Sie)',min:60,max:80,task:'Frau Becker rents a room in her flat. Write to her in 60–80 words. Use Sie.',pts:['introduce yourself: name, where you’re from, what you do','when you are at home during the week','one thing you like and one you don’t like doing','two questions for Frau Becker (with Sie)'],
+  chk:[['Greeting (Sehr geehrte / Liebe Frau Becker)',t=>/Sehr geehrte|Liebe Frau|Guten Tag/.test(t)],['Name and where you’re from',t=>/heiße|Name ist/i.test(t)&&/\baus\s/.test(t)],['Sie-form, no du',t=>/\bSie\b|\bIhnen\b/.test(t)&&!DU.test(t)],['A day or time of your week',t=>cnt(t,DAYS)+cnt(t,TIMES)>=1],['gern and nicht gern',t=>/gern/i.test(t)&&/nicht gern/i.test(t)],['Two questions',t=>cnt(t,/\?/g)>=2]],
+  model:`Sehr geehrte Frau Becker,\nich heiße Luca Zorzi und komme aus Frankreich. Ich bin Student und studiere BWL an der ESCP in Berlin. Von Montag bis Freitag habe ich Unterricht, am Abend bin ich meistens zu Hause. Ich höre gern Musik, aber ich koche nicht gern. Ich rauche nicht. Was kostet das Zimmer? Wann haben Sie Zeit? Ich kann am Samstag um zehn Uhr kommen.\nViele Grüße\nLuca Zorzi`},
+ {id:'einkauf',n:'Shopping note (du)',min:50,max:80,task:'You’re cooking for friends on Saturday. Leave a note for your flatmate Max (50–80 words).',pts:['what you’re going to buy: at least four things with quantities','something you don’t need or don’t have any more (kein)','when and where you go shopping','ask Max to buy something'],
+  chk:[['Four quantities (Kilo, Gramm, Flasche …)',t=>cnt(t,QTY)>=4],['kein / keine / keinen',t=>/\bkein(e|en)?\b/i.test(t)],['When you go shopping',t=>cnt(t,DAYS)+cnt(t,TIMES)>=1],['Where (Supermarkt, Markt, Bäckerei …)',t=>/Supermarkt|Markt|Bäckerei|Metzgerei/.test(t)],['Ask Max (Kannst du …?)',t=>/kannst du/i.test(t)]],
+  model:`Hallo Max,\nam Samstag koche ich für meine Freunde. Ich gehe am Freitag um fünf Uhr in den Supermarkt. Ich kaufe ein Kilo Kartoffeln, 500 Gramm Hähnchen, zwei Flaschen Wein und eine Packung Reis. Wir brauchen keinen Käse, wir haben noch Käse. Wir haben aber keine Milch mehr. Kannst du bitte am Samstag Brötchen und einen Kuchen in der Bäckerei kaufen? Danke!\nBis später\nLuca`},
+ {id:'tag',n:'My Thursday',min:60,max:90,task:'Describe a normal Thursday, from getting up to going to bed (60–90 words).',pts:['at least five times','at least three sentences that start with a time phrase (verb second!)','at least two separable verbs (aufstehen, einkaufen, fernsehen …)','von … bis once'],
+  chk:[['Five times (um … / von … bis)',t=>cnt(t,TIMES)>=5],['Three sentences starting with a time phrase',t=>sents(t).filter(s=>V2OK.test(s)).length>=3],['Two separable verbs with the prefix at the end',t=>cnt(t,SEPEND)>=2],['von … bis',t=>/\bvon\b[^.!?]+\bbis\b/i.test(t)]],
+  model:`Am Donnerstag stehe ich um halb acht auf. Dann dusche ich und frühstücke. Um Viertel nach acht fahre ich zur Uni. Von neun bis zwölf habe ich Unterricht. Um eins esse ich in der Mensa zu Mittag. Am Nachmittag lerne ich zwei Stunden in der Bibliothek. Um sieben Uhr abends habe ich Deutschkurs. Danach treffe ich Freunde oder ich sehe zu Hause fern. Um elf gehe ich ins Bett.`}
+];
+const WI={};W.forEach(w=>WI[w.id]=w);
+const wcount=t=>(t.trim().match(/\S+/g)||[]).length;
+function analyze(t,p){const words=wcount(t);const checks=[{l:`${p.min}–${p.max} words`,ok:words>=p.min&&words<=p.max},...p.chk.map(([l,f])=>({l,ok:words>0&&!!f(t)}))];const tr=words?traps(t):[];const pass=checks.filter(c=>c.ok).length;const score=words?Math.round(8*pass/checks.length)+(tr.length===0?2:tr.length<=2?1:0):0;return{words,checks,traps:tr,score}}
+
+/* ---------- state ---------- */
+const KEY='de-a1-trainer-v1';
+let S={st:{},exam:null,drafts:{},last:null,hist:[],wsel:null,showres:false,learn:{cur:0,step:0,seen:{}}};
+let D=null,ORD={},LS={},LORD={},lastInp=null,sure=false,clr=false,rst=false;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function rec(id,ok){const s=S.st[id]||{r:0,w:0};ok?s.r++:s.w++;s.l=ok?1:0;s.ts=Date.now();S.st[id]=s;save()}
+
+/* ---------- grading ---------- */
+const norm=s=>String(s??'').normalize('NFC').replace(/[„“”"«»]/g,'').replace(/[’‘´`]/g,"'").replace(/\s+([,.!?])/g,'$1').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim();
+const tl=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+const lf=s=>s.charAt(0).toLowerCase()+s.slice(1);
+function cmp(inp,ans,cs){let a=norm(inp);const b=norm(ans);if(!a)return{ok:false};
+ if(/^es ist /i.test(a)&&!/^es ist /i.test(b))a=a.slice(7);
+ if(a===b||lf(a)===lf(b))return{ok:true};
+ if(a.toLowerCase()===b.toLowerCase())return{ok:!cs,note:'Watch the capitals: '+ans};
+ if(tl(a)===tl(b))return{ok:true,note:'In the test, write it with ä, ö, ü or ß: '+ans};
+ return{ok:false}}
+function best(inp,alts,cs){let ok=null,bad=null;for(const a of alts){const c=cmp(inp,a,cs);if(c.ok&&!c.note)return c;if(c.ok&&!ok)ok=c;if(!c.ok&&c.note&&!bad)bad=c}return ok||bad||{ok:false}}
+function grade(q,r){
+ if(q.k==='mc'||q.k==='gen')return{ok:r===q.a,given:r==null?'':(q.k==='mc'?q.o[r]:r)};
+ if(q.k==='gap'){const rr=r||[];let ok=true;const notes=[];q.a.forEach((a,i)=>{const c=best(rr[i],a.split('|'),q.cs);if(!c.ok)ok=false;if(c.note)notes.push(c.note)});return{ok,note:notes.join(' · '),given:rr.filter(Boolean).join(' … ')}}
+ if(q.k==='tr'){const c=best(r,q.a,q.cs);return{ok:c.ok,note:c.note,given:r||''}}
+ const s=(r||[]).map(i=>q.w[i]).join(' ');return{ok:(r||[]).length===q.w.length&&q.a.some(a=>norm(a)===norm(s)),given:s}}
+function fillQ(q,o){const parts=/^—/.test(o)?['']:o.split(/ \/ | … /);let i=0;return q.q.replace(/___/g,()=>parts[Math.min(i++,parts.length-1)]).replace(/\s*\([^)]*\)/g,'').replace(/\s+/g,' ').replace(/\s+([.,!?“])/g,'$1').trim()}
+function answer(q){if(q.k==='mc')return q.q.includes('___')&&q.t!=='lesen'?fillQ(q,q.o[q.a]):q.o[q.a];if(q.k==='gen')return q.a+' '+q.q;if(q.k==='gap'){const p=q.q.split('___');return p.map((s,i)=>s+(i<q.a.length?q.a[i].split('|')[0]:'')).join('').replace(/\s*\([^)]*\)/g,'').replace(/\s+([.,!?])/g,'$1')}return q.a[0]}
+const hhmm=c=>c[0]+':'+String(c[1]).padStart(2,'0');
+const plain=q=>q.k==='gen'?'der, die oder das? '+q.q:q.clk?`Clock showing ${hhmm(q.clk)}: ${q.q}`:q.q;
+const answered=r=>Array.isArray(r)?r.some(v=>v!=null&&String(v).trim()!==''):(r!=null&&String(r).trim()!=='');
+const ENG=/(^|\s)(the|you|she|they|we|is|are|every|rarely|often|never|sometimes|yesterday|tomorrow|morning|anything|what|cash|teacher|classmate|stranger|shop|unclear|depends|nothing|no article|date|time|price|age|last|this|where|it)(\s|$|,)/i;
+const tidy=s=>{let t=String(s);if(t.includes('→'))t=t.slice(t.lastIndexOf('→')+1);t=t.replace(/\([^)]*\)/g,'').replace(/[„“”]/g,'');const ci=t.lastIndexOf(': ');if(ci>-1&&(ENG.test(t.slice(0,ci))||/^[A-Za-z’' ]+$/.test(t.slice(0,ci))))t=t.slice(ci+2);return t.replace(/\s+/g,' ').replace(/\s+([.,!?])/g,'$1').trim()};
+function sayText(q){if(q.t==='lesen'||/wrong|NOT /.test(q.q))return '';if(q.k==='gen')return q.a+' '+q.q;if(q.k==='gap')return tidy(answer(q));if(q.k==='tr'||q.k==='ord')return q.a[0];
+ const o=q.o[q.a];if(q.q.includes('___'))return tidy(fillQ(q,o));if(ENG.test(o)||/^[\d—–]/.test(o))return '';return tidy(o)}
+
+/* ---------- question rendering ---------- */
+const TICK='<svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+const CROSS='<svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const KB='<div class="kb" aria-label="Umlauts">'+['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button type="button" data-kb="${c}" tabindex="-1">${c}</button>`).join('')+'</div>';
+function getOrd(key,q){if(q.ns)return q.o.map((_,i)=>i);const ex=key.startsWith('e:');const store=ex?S.exam.ord:key.startsWith('L:')?LORD:ORD;const k=ex?key.slice(2):key;if(!store[k]||store[k].length!==q.o.length)store[k]=shuf(q.o.map((_,i)=>i));return store[k]}
+function opt(key,val,label,sel,cls,locked){return `<button class="opt${sel?' sel':''}${cls?' '+cls:''}" data-opt="${val}" data-key="${key}"${locked?' disabled':''}>${esc(label)}</button>`}
+function gapHTML(q,key,resp,locked){const parts=q.q.split('___');return parts.map((p,i)=>{if(i===parts.length-1)return esc(p);const L=Math.max(...q.a[i].split('|').map(s=>s.length));const v=(resp&&resp[i])||'';return esc(p)+`<input class="gap" id="in-${key}-${i}" data-key="${key}" data-b="${i}" value="${esc(v)}" style="width:${Math.max(5,L+3)}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Gap ${i+1}"${locked?' readonly':''}>`}).join('')}
+function qHTML(q,key,resp,locked){
+ const st=v=>locked?(v===q.a?'right':resp===v?'wrong':''):'';
+ const img=q.img?`<div class="qimg${q.k==='gen'?' big':''}">${q.img.map(ico).join('')}</div>`:'';
+ const tm=timeOf(q);
+ if(q.k==='gap'){const lead=q.lead?`<p class="tag">${esc(q.lead)}</p>`:'';const body=`${lead}<p class="qq">${gapHTML(q,key,resp,locked)}</p>`;return (tm?`<div class="qv"><div>${body}</div>${clock(tm[0],tm[1])}</div>`:img+body)+(locked||key!=='d'?'':KB)}
+ if(q.k==='gen')return `${img}<p class="tag">der, die oder das?</p><p class="qq big">${esc(q.q)}</p><div class="opts three">${['der','die','das'].map(a=>opt(key,a,a,resp===a,st(a),locked)).join('')}</div>`;
+ if(q.k==='mc')return `${img}<p class="qq">${esc(q.q)}</p><div class="opts">${getOrd(key,q).map(i=>opt(key,i,q.o[i],resp===i,st(i),locked)).join('')}</div>`;
+ if(q.k==='tr')return `${img}<p class="qq">${esc(q.q)}</p><input class="line" id="in-${key}-0" data-key="${key}" data-b="-1" value="${esc(resp||'')}" placeholder="Type the whole sentence" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your sentence"${locked?' readonly':''}>${locked||key!=='d'?'':KB}`;
+ const used=resp||[];
+ return `${img}<p class="qq">${esc(q.q)}</p><div class="zone">${used.length?used.map((i,n)=>`<button class="tile on" data-un="${n}" data-key="${key}"${locked?' disabled':''}>${esc(q.w[i])}</button>`).join(''):'<span class="ph">Tap the words in order. Tap a placed word to take it back.</span>'}</div><div class="pool">${q.w.map((w,i)=>used.includes(i)?'':`<button class="tile" data-tile="${i}" data-key="${key}"${locked?' disabled':''}>${esc(w)}</button>`).join('')}</div>`}
+const ENDW=['auf','ein','fern','an','aus','tanzen','kochen'];
+function posHTML(q){const t=q.a[0].replace(/[.?!]$/,'').split(' ');const tiles=[];let rest=q.a[0].replace(/[.?!]$/,'');const sorted=q.w.slice().sort((a,b)=>rest.indexOf(a)-rest.indexOf(b));if(!t.length)return '';return `<div class="posrow">${sorted.map((w,i)=>{const end=i===sorted.length-1&&ENDW.includes(w);const c=i===1?'p2':end?'pe':'';const l=i===0?'position 1':i===1?'verb':end?'end':'';return `<span class="${c}">${esc(w)}<small>${l||'&nbsp;'}</small></span>`}).join('')}</div>`}
+function fbHTML(q,g){const x=q.x?`<p class="x">${esc(q.x)}</p>`:'';const n=g.note?` <mark>${esc(g.note)}</mark>`:'';const pos=q.k==='ord'?posHTML(q):'';const sp=sayBtn(sayText(q));
+ if(g.ok)return `<div class="fb ok" role="status"><b>${TICK} Richtig.</b>${n}${pos}${x}${sp}</div>`;
+ return `<div class="fb no" role="status"><b>${CROSS} Nicht ganz.</b>${n}${g.given?`<div class="was">Your answer: <s>${esc(g.given)}</s></div>`:''}<div class="pen">${esc(answer(q))}</div>${pos}${x}${sp}</div>`}
+const getR=key=>key==='d'?D.resp:key.startsWith('L:')?(LS[key.slice(2)]||{}).resp:(S.exam?S.exam.ans[key.slice(2)]:null);
+function setR(key,v){if(key==='d')D.resp=v;else if(key.startsWith('L:')){const id=key.slice(2);(LS[id]=LS[id]||{}).resp=v}else if(S.exam){S.exam.ans[key.slice(2)]=v;save()}}
+const pasHTML=k=>`<div class="pas"><div class="ph2"><h3>${esc(P[k].t)}</h3>${P[k].nos?'':sayBtn(P[k].h.replace(/<br>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),'Listen')}</div>${P[k].h}</div>`;
+
+/* ---------- picking ---------- */
+function prio(q){const s=S.st[q.id];if(!s)return 3+Math.random();if(!s.l)return 4+Math.random();return 1+Math.random()*1.5+(s.w>s.r?1.5:0)-Math.min(s.r,4)*.15}
+const pick=(list,n)=>list.map(q=>[prio(q),q]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1].id);
+function pickPassage(){const sc=PASS.map(p=>[BY.lesen.filter(q=>q.p===p&&S.st[q.id]).length+Math.random(),p]);sc.sort((a,b)=>a[0]-b[0]);return sc[0][1]}
+const weakIds=()=>Q.filter(q=>{const s=S.st[q.id];return s&&(s.l===0||s.w>s.r)}).sort((a,b)=>{const x=S.st[a.id],y=S.st[b.id];return (y.l===0)-(x.l===0)||(y.w-y.r)-(x.w-x.r)}).map(q=>q.id);
+function mixIds(){const ts=shuf(TOP.filter(t=>t.id!=='lesen'));const ids=ts.map(t=>pick(BY[t.id],1)[0]);const rest=pick(Q.filter(q=>q.t!=='lesen'&&!ids.includes(q.id)),12-ids.length);return shuf(ids.concat(rest)).slice(0,12)}
+function topicIds(t){if(t==='lesen'){const p=pickPassage();return BY.lesen.filter(q=>q.p===p).map(q=>q.id)}return shuf(pick(BY[t],12))}
+
+/* ---------- drill ---------- */
+function startDrill(ids,label,gen,rule){if(!ids.length)return;D={ids,i:0,res:[],label,gen,resp:null,chk:false,fb:null,done:false,rule:!!rule};ORD={};if(location.hash&&location.hash!=='#trainer')history.replaceState(null,'','#trainer');show('trainer');renderDrill();window.scrollTo(0,0)}
+function endDrill(){D=null;$('drillbox').hidden=true;$('boardbox').hidden=false;$('topband').hidden=false;renderHome()}
+function renderDrill(){const box=$('drillbox');box.hidden=false;$('boardbox').hidden=true;$('topband').hidden=true;
+ if(D.done){const ok=D.res.filter(r=>r.ok).length,n=D.res.length,miss=D.res.filter(r=>!r.ok);
+  box.innerHTML=`<div class="card sum"><p class="tag">${esc(D.label)}</p><p class="score">${ok}<small> / ${n}</small></p><p>${ok===n?'Every one right. Try another topic or the mock exam.':ok/n>=.75?'Solid. Look at the corrections below, then go again.':'Worth another round: the corrections are below.'}</p>${miss.length?`<h3>Corrections</h3><ol class="miss">${miss.map(r=>{const q=QI[r.id];return `<li><div>${esc(plain(q))}</div>${r.given?`<div class="was">Your answer: <s>${esc(r.given)}</s></div>`:''}<div class="pen">${esc(answer(q))}</div>${q.x?`<div class="hint">${esc(q.x)}</div>`:''}</li>`}).join('')}</ol>`:''}<div class="acts"><button class="btn pri" data-act="again">New round</button>${miss.length?'<button class="btn" data-act="redo">Redo the mistakes</button>':''}<button class="btn" data-act="home">Back to the board</button></div></div>`;return}
+ const q=QI[D.ids[D.i]],R=RULES[q.t];
+ const rule=D.rule?`<div class="card rule"><h3>${esc(R[0])}</h3>${R[1]()}</div>`:'';
+ box.innerHTML=`<div class="dhead"><button class="lnk" data-act="home">← Board</button><span>${esc(D.label)}</span><button class="lnk" data-act="rule" aria-expanded="${D.rule}">${D.rule?'Hide the rule':'Show the rule'}</button><span class="cnt">${D.i+1} / ${D.ids.length}</span></div><div class="prog"><i style="width:${D.i/D.ids.length*100}%"></i></div>${rule}${q.p?pasHTML(q.p):''}<div class="card"><p class="tag">${esc(TOPI[q.t].n)}</p>${qHTML(q,'d',D.resp,D.chk)}${D.chk?fbHTML(q,D.fb):''}<div class="acts">${D.chk?`<button class="btn pri" data-act="next" id="nextbtn">${D.i+1<D.ids.length?'Next':'See result'}</button><span class="hint">or press Enter</span>`:(q.k==='mc'||q.k==='gen'?'<span class="hint">Tap your answer.</span>':`<button class="btn pri" data-act="check">Check</button><button class="btn" data-act="skip">Show answer</button><span class="hint">Enter checks</span>`)}</div></div>`;
+ if(D.chk){$('nextbtn')?.focus({preventScroll:true})}else{const f=box.querySelector('input');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true})}}
+function doCheck(){if(!D||D.chk||D.done)return;const q=QI[D.ids[D.i]];const g=grade(q,D.resp);D.chk=true;D.fb=g;D.res.push({id:q.id,ok:g.ok,given:g.given});rec(q.id,g.ok);renderDrill()}
+function next(){D.i++;D.resp=null;D.chk=false;D.fb=null;ORD={};if(D.i>=D.ids.length)D.done=true;renderDrill();window.scrollTo({top:0})}
+
+/* ---------- teaching mode ---------- */
+const LES=LESSONS.map(L=>{const tries=(L.tr||[]).map(t=>(BY[L.t]||[]).find(q=>q.q===t)).filter(Boolean).map(q=>q.id);const steps=L.steps.slice();if(tries.length)steps.push({h:'Check yourself',b:'Quick questions on this lesson. They count towards your board.',tries});return Object.assign({},L,{steps})});
+const lseen=L=>Math.min(S.learn.seen[L.id]||0,L.steps.length);
+function lessonQ(id){const q=QI[id],st=LS[id]||{};return qHTML(q,'L:'+id,st.resp,st.chk)+(st.chk?fbHTML(q,st.fb):(q.k==='mc'||q.k==='gen'?'':`<div class="acts"><button class="btn pri sm" data-act="lcheck" data-q="${q.id}">Check</button></div>`))}
+function lessonCheck(id){const st=LS[id]=LS[id]||{};if(st.chk)return;const g=grade(QI[id],st.resp);st.chk=true;st.fb=g;rec(id,g.ok);reL(id)}
+function reL(id){const el=document.getElementById('lq-'+id);if(el)el.innerHTML=lessonQ(id)}
+function renderLearn(){const box=$('lbox');const li=Math.max(0,Math.min(S.learn.cur||0,LES.length-1)),L=LES[li],si=Math.max(0,Math.min(S.learn.step||0,L.steps.length-1)),st=L.steps[si];
+ S.learn.cur=li;S.learn.step=si;S.learn.seen[L.id]=Math.max(S.learn.seen[L.id]||0,si+1);save();
+ const nav=`<ol class="llist">${LES.map((x,i)=>{const n=lseen(x),done=n>=x.steps.length;return `<li><button class="lit${i===li?' on':''}" data-act="lsel" data-l="${i}"><span class="ln">${done?TICK:i+1}</span><span class="lt"><b>${esc(x.n)}</b><small>${n} of ${x.steps.length} steps</small><i style="width:${n/x.steps.length*100}%"></i></span></button></li>`}).join('')}</ol>`;
+ const vis=(Array.isArray(st.v)?st.v:st.v?[st.v]:[]).map(k=>`<div class="lvis">${VIS[k]()}</div>`).join('');
+ const tries=st.tries?`<div class="ltries">${st.tries.map(id=>`<div class="lq" id="lq-${id}">${lessonQ(id)}</div>`).join('')}</div>${st.tries.some(id=>QI[id].k==='gap'||QI[id].k==='tr')?KB:''}<button class="lnk" data-act="lretry">Clear these answers and try again</button>`:'';
+ const last=si===L.steps.length-1;
+ const end=last?`${L.t?`<button class="btn pri" data-act="lpractice">${L.t==='lesen'?'Practise a Lesen text':'Practise this topic · 12 questions'}</button>`:''}${L.id==='lese'?'<a class="btn" href="#schreiben">Open the writing lab</a>':''}${L.id==='traps'?'<a class="btn pri" href="#pruefung">Start the mock exam</a>':''}${li<LES.length-1?`<button class="btn" data-act="lnextl">Next lesson: ${esc(LES[li+1].n)} →</button>`:''}`:'<button class="btn pri" data-act="lnext">Next →</button>';
+ box.innerHTML=`<div class="lgrid"><aside class="lnav"><h2>Lernen</h2><p class="hint">${LES.length} short lessons: every topic on Yannick’s list plus the Blackboard extras, each with diagrams, examples${TTS?' you can listen to':''} and a quick check.</p>${nav}</aside><section class="lmain" id="lmain"><p class="tag">Lesson ${li+1} of ${LES.length} · ${esc(L.n)}</p><div class="dots">${L.steps.map((s,i)=>`<button class="dot${i===si?' on':''}${i<lseen(L)?' seen':''}" data-act="lstep" data-s="${i}" aria-label="Step ${i+1}: ${esc(s.h)}"${i===si?' aria-current="step"':''}></button>`).join('')}</div><article class="card lcard"><p class="tag">Step ${si+1} of ${L.steps.length}</p><h3>${esc(st.h)}</h3>${st.b?`<p class="lb2">${st.b}</p>`:''}${vis}${exHTML(st.ex)}${st.x?`<p class="vcap">${esc(st.x)}</p>`:''}${tries}</article><div class="acts">${si>0?'<button class="btn" data-act="lprev">← Back</button>':''}${end}<span class="hint">Arrow keys work too.</span></div></section></div>`;
+ const on=box.querySelector('.lit.on');if(on&&matchMedia('(max-width:899px)').matches){try{on.scrollIntoView({block:'nearest',inline:'start'})}catch(e){}}}
+function lgo(li,si){S.learn.cur=li;S.learn.step=si;renderLearn();const m=$('lmain');if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:'start'})}
+
+/* ---------- home ---------- */
+function cdText(){const ms=TEST-Date.now();if(ms<=0)return ms>-36e5?'now':'done';const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h>=48?Math.floor(h/24)+' days':h+' h '+String(m).padStart(2,'0')+' min'}
+const lastPc=L=>Math.round((L.parts.reduce((a,p)=>a+p.sc,0)+L.ws)/(L.parts.reduce((a,p)=>a+p.tot,0)+10)*100);
+function renderHome(){
+ let r=0,w=0,seen=0;Q.forEach(q=>{const s=S.st[q.id];if(s){seen++;r+=s.r;w+=s.w}});
+ const weak=weakIds().length;
+ const ldone=LES.filter(L=>lseen(L)>=L.steps.length).length;
+ $('figs').innerHTML=`<div><b id="cd">${cdText()}</b><span>until the test</span></div><div><b>${ldone} / ${LES.length}</b><span>lessons done</span></div><div><b>${seen} / ${Q.length}</b><span>questions tried</span></div><div><b>${r+w?Math.round(r/(r+w)*100)+'%':'–'}</b><span>answers right</span></div><div><b>${S.last?lastPc(S.last)+'%':'–'}</b><span>last mock exam</span></div>`;
+ const wb=$('weakbtn');wb.textContent=weak?`Practise mistakes · ${Math.min(weak,12)}`:'Practise mistakes';wb.disabled=!weak;
+ $('board').innerHTML=TOP.map(t=>{let sn=0,rr=0,ww=0;const cells=BY[t.id].map(q=>{const s=S.st[q.id];if(s){sn++;rr+=s.r;ww+=s.w}return `<i class="c${s?(s.l?1:2):0}"></i>`}).join('');return `<button class="row" data-act="topic" data-t="${t.id}"><span class="rl"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></span><span class="rs">${rr+ww?Math.round(rr/(rr+ww)*100)+'%':'–'}<small>${sn}/${BY[t.id].length} tried</small></span><span class="cells" aria-hidden="true">${cells}</span></button>`}).join('')}
+
+/* ---------- mock exam ---------- */
+const PN=['Grammatik','Wortschatz','Lesen','Schreiben'];
+function newExam(){const used=new Set();const take=(t,n,f)=>{const l=shuf(BY[t].filter(q=>!used.has(q.id)&&(!f||f(q)))).slice(0,n);l.forEach(q=>used.add(q.id));return l.map(q=>q.id)};
+ const p1=shuf([...take('konj',5),...take('pron',3),...take('art',1,q=>q.k==='gen'),...take('art',2,q=>q.k!=='gen'),...take('neg',4),...take('akk',4)]).concat(take('week',1,q=>q.k==='ord'));
+ const p2=[...take('num',2,q=>!q.clk),...take('num',2,q=>!!q.clk),...take('days',3),...take('intro',2),...take('hobby',2),...take('shop',3)];
+ const pk=pickPassage();const p3=BY.lesen.filter(q=>q.p===pk).map(q=>q.id);
+ const cand=W.filter(w=>!(S.last&&S.last.w===w.id));
+ S.exam={start:Date.now(),dur:36e5,parts:[p1,p2,p3],pas:pk,w:cand[Math.floor(Math.random()*cand.length)].id,ans:{},ord:{},text:'',part:0};S.showres=false;sure=false;save();renderExam();window.scrollTo(0,0)}
+const remain=()=>S.exam?S.exam.start+S.exam.dur-Date.now():0;
+const mmss=ms=>{ms=Math.max(0,ms);const m=Math.floor(ms/6e4),s=Math.floor(ms%6e4/1e3);return m+':'+String(s).padStart(2,'0')};
+const partCount=i=>{const E=S.exam;if(i===3)return wcount(E.text||'')+' words';const ids=E.parts[i];return ids.filter(id=>answered(E.ans[id])).length+'/'+ids.length};
+const histHTML=()=>S.hist&&S.hist.length?`<h3>Your mock exams</h3><div class="hist">${S.hist.slice(-10).map(h=>`<div><span class="hv"><i style="height:${Math.max(3,h.pc)}%"></i></span><b>${h.pc}%</b><small>${new Date(h.at).toLocaleString('de-DE',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')}</div>`:'';
+function renderExam(){const v=$('v-pruefung');const E=S.exam;
+ if(!E){v.innerHTML=`<div class="band"><div class="start">${S.last&&S.showres?resultsHTML(S.last):''}<h2>Mock exam</h2><p>Sixty minutes, four parts, like Thursday’s test. No feedback until you hand in; then you get your score, every correction and an estimate for your text. Each exam is drawn fresh from the question bank.</p><div class="parts"><div><b>Teil 1 · Grammatik</b><span>20 questions: Konjugation, du/Sie, Artikel, Negation, Akkusativ, word order</span></div><div><b>Teil 2 · Wortschatz</b><span>14 questions: numbers, clocks, days, introductions, hobbies, shopping</span></div><div><b>Teil 3 · Lesen</b><span>one text, 8–10 questions</span></div><div><b>Teil 4 · Schreiben</b><span>one task, 50–90 words</span></div></div><p class="hint">Suggested split: 20 + 10 + 15 + 15 minutes. The timer keeps running if you close the page.</p><div class="acts"><button class="btn pri" data-act="newexam">Start the 60-minute exam</button>${S.last&&!S.showres?'<button class="btn" data-act="showres">See last result</button>':''}</div>${histHTML()}</div></div>`;return}
+ const p=E.part,ids=E.parts[p]||[];let body='';
+ if(p===2)body=`<div style="margin-top:18px">${pasHTML(E.pas)}</div>`;
+ if(p<3)body+=`<ol class="eqs">${ids.map(id=>`<li class="eq"><div id="qb-e:${id}">${qHTML(QI[id],'e:'+id,E.ans[id],false)}</div></li>`).join('')}</ol>`;
+ else{const w=WI[E.w];body=`<div class="start" style="margin-top:18px"><div class="task"><p><b>${esc(w.task)}</b></p><ul>${w.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><textarea id="eta" data-ew="1" placeholder="Schreib hier …" spellcheck="false" aria-label="Your text">${esc(E.text||'')}</textarea><p class="hint"><span id="ewc">${wcount(E.text||'')}</span> words · aim for ${w.min}–${w.max}. Check: verb second after a time phrase, prefix at the end, einen/keinen, nicht vs. kein, capital letters on nouns.</p></div>`}
+ v.innerHTML=`<div class="ebar"><span class="timer${remain()<6e5?' low':''}" id="etime" aria-label="Time left">${mmss(remain())}</span><div class="tabs">${PN.map((n,i)=>`<button class="tab${p===i?' on':''}" data-act="part" data-p="${i}">Teil ${i+1} · ${n}<small id="pc${i}">${partCount(i)}</small></button>`).join('')}</div><button class="btn red" data-act="submit" id="subbtn">${sure?'Sure? Hand in now':'Hand in'}</button></div><div class="band" style="padding-top:8px">${body}<div class="acts" style="max-width:820px;margin:20px auto 0">${p<3?`<button class="btn pri" data-act="part" data-p="${p+1}">Teil ${p+2} →</button>`:''}${p>0?`<button class="btn" data-act="part" data-p="${p-1}">← Teil ${p}</button>`:''}</div></div><div class="kbar"><span class="hint">Umlauts</span>${KB}</div>`}
+function submitExam(){const E=S.exam;if(!E)return;
+ const parts=E.parts.map(ids=>{let sc=0;const items=ids.map(id=>{const q=QI[id],g=grade(q,E.ans[id]);rec(id,g.ok);if(g.ok)sc++;return{id,ok:g.ok,given:g.given||''}});return{sc,tot:ids.length,items}});
+ const an=analyze(E.text||'',WI[E.w]);S.last={at:Date.now(),parts,w:E.w,text:E.text||'',ws:an.score};S.hist=(S.hist||[]).concat({at:S.last.at,pc:lastPc(S.last)}).slice(-20);S.exam=null;S.showres=true;sure=false;save();renderExam();renderHome();window.scrollTo(0,0)}
+function bar(l,v,t){const pc=t?v/t*100:0;return `<div class="br"><span>${esc(l)}</span><span class="tr"><i class="${pc<50?'lo':''}" style="width:${pc}%"></i></span><b>${v} / ${t}</b></div>`}
+function resultsHTML(L){const auto=L.parts.reduce((a,p)=>a+p.sc,0),tot=L.parts.reduce((a,p)=>a+p.tot,0),all=auto+L.ws,mx=tot+10,pc=Math.round(all/mx*100);
+ const wrong=L.parts.flatMap(p=>p.items.filter(x=>!x.ok));const w=WI[L.w],an=analyze(L.text,w);
+ return `<section class="res"><h2>Your result</h2><div class="big">${pc}%</div><p>${all} of ${mx} points, about <b>${(pc/5).toFixed(1)} / 20</b> on the ESCP scale. The writing mark is an estimate from the checklist and trap scanner.</p><div class="bars">${L.parts.map((p,i)=>bar(PN[i],p.sc,p.tot)).join('')}${bar('Schreiben (estimate)',L.ws,10)}</div>
+ ${wrong.length?`<h3>Corrections (${wrong.length})</h3><ol class="miss">${wrong.map(r=>{const q=QI[r.id];return `<li><div>${esc(plain(q))}${q.p?` <span class="hint">(${esc(P[q.p].t)})</span>`:''}</div>${r.given?`<div class="was">Your answer: <s>${esc(r.given)}</s></div>`:'<div class="was">No answer</div>'}<div class="pen">${esc(answer(q))}</div>${q.x?`<div class="hint">${esc(q.x)}</div>`:''}</li>`}).join('')}</ol>`:'<p>No mistakes in Teil 1–3.</p>'}
+ <h3>Your text: ${esc(w.n)}</h3><div class="wtext">${L.text?esc(L.text):'No text written.'}</div><div class="wgrid" style="margin-top:14px"><div>${anList(an)}</div><div><details class="model" open><summary>Model answer</summary><p>${esc(w.model)}</p></details></div></div>
+ <div class="acts">${wrong.length?'<button class="btn pri" data-act="examwrong">Practise these mistakes</button>':''}<button class="btn" data-act="newexam">New mock exam</button></div><hr style="border:0;border-top:1px solid var(--line);margin:30px 0"></section>`}
+
+/* ---------- writing lab ---------- */
+function anList(an){return `<h4>Checklist</h4><ul class="chk">${an.checks.map(c=>`<li class="${c.ok?'y':''}">${c.ok?TICK:'<i class="o"></i>'} ${esc(c.l)}</li>`).join('')}</ul><h4>Trap scanner</h4>${an.traps.length?`<ul class="traps">${an.traps.map(t=>`<li><mark>${esc(t.s)}</mark> ${esc(t.m)}</li>`).join('')}</ul>`:'<p class="hint">No common traps found. Still check every noun has a capital.</p>'}<p class="est">Estimate: <b>${an.score} / 10</b></p>`}
+function anHTML(t,p){const an=analyze(t,p);return `<div class="wc">${an.words} <small>words · aim for ${p.min}–${p.max}</small></div>${anList(an)}`}
+function renderWrite(){const id=S.wsel||W[0].id,p=WI[id],t=S.drafts[id]||'';
+ $('wbox').innerHTML=`<div class="wtabs">${W.map(w=>`<button class="tab${w.id===id?' on':''}" data-act="wsel" data-w="${w.id}">${esc(w.n)}</button>`).join('')}</div><div class="wgrid"><div><div class="task"><p><b>${esc(p.task)}</b></p><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><textarea id="wta" data-w="${id}" placeholder="Schreib hier …" spellcheck="false" aria-label="Your text">${esc(t)}</textarea>${KB}<div class="acts"><button class="btn" data-act="copy">Copy text</button><button class="btn" data-act="clearw" id="clrbtn">Clear</button>${sayBtn(p.model,'Hear the model')}<span class="hint" id="copied"></span></div><details class="model"><summary>Model answer</summary><p>${esc(p.model)}</p></details></div><aside class="an" id="wan">${anHTML(t,p)}</aside></div>`}
+
+/* ---------- routing, timer ---------- */
+const VIEWS=['lernen','trainer','pruefung','schreiben','spickzettel'];
+function show(v){VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});document.querySelectorAll('nav.bar a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='lernen')renderLearn();if(v==='pruefung')renderExam();if(v==='schreiben')renderWrite();if(v==='trainer'&&!D)renderHome()}
+function route(){const h=location.hash.slice(1);show(VIEWS.includes(h)?h:'trainer')}
+function tick(){const c=$('cd');if(c)c.textContent=cdText();
+ const nt=$('navt');if(S.exam){const r=remain();nt.innerHTML=`Mock exam running: <b>${mmss(r)}</b>`;const e=$('etime');if(e){e.textContent=mmss(r);e.classList.toggle('low',r<6e5)}if(r<=0)submitExam()}else nt.textContent='Test: Thu 3 Dec, 17:15 · '+cdText()+(TEST>Date.now()?' to go':'')}
+
+/* ---------- events ---------- */
+document.addEventListener('focusin',e=>{if(e.target.matches('input.gap,input.line,textarea'))lastInp=e.target});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-kb]'))e.preventDefault()});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.key){const key=t.dataset.key,b=+t.dataset.b;if(b<0)setR(key,t.value);else{const r=(getR(key)||[]).slice();r[b]=t.value;setR(key,r)}if(key.startsWith('e:')&&S.exam){const i=S.exam.parts.findIndex(p=>p.includes(key.slice(2)));const pc=$('pc'+i);if(pc)pc.textContent=partCount(i)}}
+ else if(t.dataset.w){S.drafts[t.dataset.w]=t.value;save();$('wan').innerHTML=anHTML(t.value,WI[t.dataset.w]);clr=false;const cb=$('clrbtn');if(cb)cb.textContent='Clear'}
+ else if(t.dataset.ew&&S.exam){S.exam.text=t.value;save();$('ewc').textContent=wcount(t.value);const pc=$('pc3');if(pc)pc.textContent=partCount(3)}});
+document.addEventListener('keydown',e=>{
+ if(!$('v-lernen').hidden){const tg=e.target;
+  if(e.key==='Enter'&&tg.dataset&&tg.dataset.key&&tg.dataset.key.startsWith('L:')){e.preventDefault();lessonCheck(tg.dataset.key.slice(2));return}
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|TEXTAREA|SELECT/.test(tg.tagName)&&!e.altKey&&!e.metaKey&&!e.ctrlKey){const c=S.learn.cur,s=S.learn.step,L=LES[c];e.preventDefault();
+   if(e.key==='ArrowRight'){if(s<L.steps.length-1)lgo(c,s+1);else if(c<LES.length-1)lgo(c+1,0)}else{if(s>0)lgo(c,s-1);else if(c>0)lgo(c-1,LES[c-1].steps.length-1)}}
+  return}
+ if(e.key!=='Enter'||!D||D.done||$('v-trainer').hidden||$('drillbox').hidden)return;if(e.target.tagName==='TEXTAREA'||e.target.tagName==='BUTTON'||e.target.tagName==='A')return;e.preventDefault();if(D.chk)next();else{const q=QI[D.ids[D.i]];if(q.k!=='mc'&&q.k!=='gen')doCheck()}});
+function rerender(key){if(key==='d')renderDrill();else if(key.startsWith('L:'))reL(key.slice(2));else reQ(key)}
+function reQ(key){const el=document.getElementById('qb-'+key);if(el)el.innerHTML=qHTML(QI[key.slice(2)],key,getR(key),false);const i=S.exam.parts.findIndex(p=>p.includes(key.slice(2)));const pc=$('pc'+i);if(pc)pc.textContent=partCount(i)}
+document.addEventListener('click',e=>{
+ const kb=e.target.closest('[data-kb]');if(kb){const el=lastInp&&document.body.contains(lastInp)&&!lastInp.readOnly?lastInp:null;if(el){const s=el.selectionStart??el.value.length,en=el.selectionEnd??s;el.value=el.value.slice(0,s)+kb.dataset.kb+el.value.slice(en);el.focus();el.setSelectionRange(s+1,s+1);el.dispatchEvent(new Event('input',{bubbles:true}))}return}
+ const o=e.target.closest('[data-opt]');if(o){const key=o.dataset.key;if(key==='d'&&(!D||D.chk))return;if(key.startsWith('L:')&&(LS[key.slice(2)]||{}).chk)return;const v=/^\d+$/.test(o.dataset.opt)?+o.dataset.opt:o.dataset.opt;setR(key,v);if(key==='d')doCheck();else if(key.startsWith('L:'))lessonCheck(key.slice(2));else reQ(key);return}
+ const tile=e.target.closest('[data-tile]');if(tile){const key=tile.dataset.key;setR(key,(getR(key)||[]).concat(+tile.dataset.tile));rerender(key);return}
+ const un=e.target.closest('[data-un]');if(un){const key=un.dataset.key,r=(getR(key)||[]).slice();r.splice(+un.dataset.un,1);setR(key,r);rerender(key);return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a!=='submit'&&sure){sure=false;const sb=$('subbtn');if(sb)sb.textContent='Hand in'}
+ if(a!=='reset'&&rst){rst=false;$('resetbtn').textContent='Reset progress'}
+ if(a==='say')say(b.dataset.say);
+ else if(a==='lsel'){const i=+b.dataset.l,L=LES[i],n=lseen(L);lgo(i,n>0&&n<L.steps.length?n:0)}
+ else if(a==='lstep')lgo(S.learn.cur,+b.dataset.s);
+ else if(a==='lprev')lgo(S.learn.cur,S.learn.step-1);
+ else if(a==='lnext')lgo(S.learn.cur,S.learn.step+1);
+ else if(a==='lnextl')lgo(S.learn.cur+1,0);
+ else if(a==='lcheck')lessonCheck(b.dataset.q);
+ else if(a==='lretry'){const st=LES[S.learn.cur].steps[S.learn.step];(st.tries||[]).forEach(id=>{delete LS[id];delete LORD['L:'+id]});renderLearn()}
+ else if(a==='lpractice'){const t=LES[S.learn.cur].t;startDrill(topicIds(t),TOPI[t].n,()=>topicIds(t),false)}
+ else if(a==='mix')startDrill(mixIds(),'Mixed round',mixIds,false);
+ else if(a==='weak')startDrill(weakIds().slice(0,12),'Your mistakes',()=>weakIds().slice(0,12),false);
+ else if(a==='topic'){const t=b.dataset.t;startDrill(topicIds(t),TOPI[t].n,()=>topicIds(t),true)}
+ else if(a==='rule'){D.rule=!D.rule;renderDrill()}
+ else if(a==='check')doCheck();
+ else if(a==='skip'){if(D&&!D.chk)doCheck()}
+ else if(a==='next')next();
+ else if(a==='home'){endDrill();window.scrollTo(0,0)}
+ else if(a==='again'){const ids=D.gen?D.gen():D.ids;startDrill(ids,D.label,D.gen,false)}
+ else if(a==='redo'){const ids=D.res.filter(r=>!r.ok).map(r=>r.id);startDrill(ids,'Redo: '+D.label,null,false)}
+ else if(a==='newexam')newExam();
+ else if(a==='showres'){S.showres=true;renderExam()}
+ else if(a==='part'){S.exam.part=+b.dataset.p;save();renderExam();window.scrollTo(0,0)}
+ else if(a==='submit'){if(!sure){sure=true;b.textContent='Sure? Hand in now'}else submitExam()}
+ else if(a==='examwrong'){const ids=S.last.parts.flatMap(p=>p.items.filter(x=>!x.ok).map(x=>x.id));location.hash='trainer';startDrill(ids,'Mock exam mistakes',null,false)}
+ else if(a==='wsel'){S.wsel=b.dataset.w;save();renderWrite()}
+ else if(a==='copy'){const t=$('wta').value;const c=$('copied');try{navigator.clipboard.writeText(t).then(()=>{c.textContent='Copied.'},()=>{$('wta').select();c.textContent='Select all and copy.'})}catch(err){$('wta').select();c.textContent='Select all and copy.'}}
+ else if(a==='clearw'){if(!clr){clr=true;b.textContent='Clear the draft?'}else{clr=false;const id=S.wsel||W[0].id;S.drafts[id]='';save();renderWrite()}}
+ else if(a==='reset'){if(!rst){rst=true;b.textContent='Really erase all progress?'}else{rst=false;S.st={};S.last=null;S.hist=[];S.showres=false;save();b.textContent='Reset progress';renderHome()}}
+});
+window.addEventListener('hashchange',route);
+
+/* ---------- boot ---------- */
+function start(data){const base=data&&data.st?data:load();if(base)S=Object.assign(S,base);if(!S.hist)S.hist=[];if(!S.learn)S.learn={cur:0,step:0,seen:{}};if(!S.learn.seen)S.learn.seen={};
+ $('tclk').insertAdjacentHTML('afterbegin',clock(5,15));
+ document.querySelectorAll('[data-vis]').forEach(el=>{const f=VIS[el.dataset.vis];if(f)el.innerHTML=f()});
+ if(S.exam&&remain()<=0)submitExam();route();renderHome();tick();setInterval(tick,1000)}
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>S);
+if(H&&H.ready)H.ready(start);else start(H&&H.data);
+window.__T={Q,QI,BY,W,P,LES,grade,answer,analyze,traps,cmp,sayText,VIS,ICONS,timeOf,lgo,renderLearn};
+})();
+</script>
+</body>
+</html>
